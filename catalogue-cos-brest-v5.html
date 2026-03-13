@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue COS Brest Métropole</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:#0d2340;color:#fff;min-height:100vh}
+a{text-decoration:none}
+.nav{background:rgba(13,35,64,.98);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid rgba(200,168,75,.25);position:sticky;top:0;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:8px;font-size:14px;color:#e8c97a;font-weight:700}
+.nav-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.nav-tab{padding:5px 11px;border-radius:6px;border:1px solid transparent;background:none;color:rgba(255,255,255,.45);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.nav-tab:hover,.nav-tab.active{background:rgba(200,168,75,.15);border-color:rgba(200,168,75,.5);color:#e8c97a}
+.nav-contact{font-size:10px;color:rgba(255,255,255,.35);text-align:right;line-height:1.6}
+.page{display:none;min-height:calc(100vh - 60px)}
+.page.active{display:block}
+
+/* Accueil */
+.hero{background:linear-gradient(150deg,#071929 0%,#0a3d6b 55%,#071929 100%);min-height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 60px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:99px;border:1px solid rgba(200,168,75,.44);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e8c97a;margin-bottom:20px;font-family:Arial,sans-serif}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:700;line-height:1.1;margin-bottom:12px}
+.hero h1 span{color:#e8c97a}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:36px;max-width:500px;font-family:Arial,sans-serif}
+.hero-cards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(200,168,75,.2);border-radius:14px;padding:16px 20px;cursor:pointer;text-align:left;min-width:150px;transition:.2s;font-family:Arial,sans-serif}
+.hero-card:hover{background:rgba(200,168,75,.12);border-color:rgba(200,168,75,.4)}
+.hero-card .ec{font-size:26px;margin-bottom:8px}
+.hero-card .et{font-weight:700;font-size:13px}
+.hero-card .es{font-size:11px;color:rgba(255,255,255,.38);margin-top:2px}
+.info-box{background:rgba(255,255,255,.06);border:1px solid rgba(200,168,75,.2);border-radius:12px;padding:14px 20px;max-width:600px;font-size:12px;color:rgba(255,255,255,.55);line-height:1.8;text-align:left;font-family:Arial,sans-serif}
+.info-box strong{color:#e8c97a}
+.info-box strong.w{color:rgba(255,255,255,.85)}
+
+/* Sections */
+.sect-bg{background:#f4f0e8;min-height:100%}
+.sect-header{background:linear-gradient(135deg,#0d2340,#163a5f);padding:26px 28px 44px;color:#fff}
+.sect-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#e8c97a;font-weight:700;margin-bottom:5px;font-family:Arial,sans-serif}
+.sect-title{font-size:clamp(22px,3.5vw,32px);font-weight:700}
+.sect-bar{width:42px;height:3px;background:#c8a84b;border-radius:2px;margin-top:10px}
+.sect-body{padding:24px 20px 30px;margin-top:-16px;background:#f4f0e8;border-radius:16px 16px 0 0}
+
+/* Groupes */
+.group{margin-bottom:30px}
+.group-title{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-left:12px;border-left:4px solid #c8a84b}
+.group-title span{font-size:19px;font-weight:700;color:#0d2340}
+.group-title .gi{font-size:20px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}
+.cards-grid.wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+
+/* Cartes */
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 14px rgba(13,35,64,.08);border:1px solid rgba(13,35,64,.07);display:flex;flex-direction:column}
+.card-head{padding:12px 16px 10px;background:linear-gradient(135deg,#0d2340,#163a5f);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-head .emoji{font-size:22px}
+.card-badge{padding:2px 9px;border-radius:99px;font-size:10px;font-weight:700;background:#c8a84b;color:#0d2340;white-space:nowrap;font-family:Arial,sans-serif}
+.card-body{padding:12px 15px 14px;flex:1}
+.card-nom{font-weight:700;font-size:15px;color:#1a1a2e;margin-bottom:2px}
+.card-adr{font-size:10px;color:#5a6a7e;margin-bottom:10px;font-style:italic;font-family:Arial,sans-serif}
+table.tarifs{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px;font-family:Arial,sans-serif}
+table.tarifs th{padding:4px 5px;background:#eef2f7;font-size:10px;color:#163a5f;font-weight:700;text-align:center}
+table.tarifs th:first-child{text-align:left}
+table.tarifs td{padding:5px 5px;text-align:center;border-top:1px solid #f0ede8}
+table.tarifs td:first-child{text-align:left;font-weight:600;font-size:11px;color:#1a1a2e}
+.t-pub{color:#bbb;font-size:11px;text-decoration:line-through}
+.t-ce{color:#3a5a8a;font-weight:600;font-size:12px}
+.t-cos{font-weight:700;font-size:14px;color:#0d2340}
+.t-eco{font-size:9px;font-weight:700;color:#1a6b3a;background:#d4f1e2;padding:1px 5px;border-radius:99px;font-family:Arial,sans-serif}
+.t-quota{font-size:9px;color:#5a6a7e;margin-top:2px;font-family:Arial,sans-serif}
+.card-note{font-size:10px;color:#5a6a7e;font-style:italic;line-height:1.5;margin-top:6px;white-space:pre-line;font-family:Arial,sans-serif}
+
+/* Info box blanc */
+.white-box{background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 2px 10px rgba(13,35,64,.06);margin-top:12px}
+.white-box h3{font-size:15px;color:#0d2340;margin-bottom:8px}
+.white-box p{font-size:13px;color:#5a6a7e;line-height:1.7;font-family:Arial,sans-serif}
+.white-box p strong{color:#163a5f}
+
+/* Commande spéciale */
+.commande-badge{display:inline-flex;align-items:center;gap:5px;background:#fff3cd;border:1px solid #e8c97a;color:#7a5a00;border-radius:6px;padding:4px 10px;font-size:10px;font-weight:700;font-family:Arial,sans-serif;margin-bottom:10px}
+
+/* ANCV */
+.ancv-block{background:linear-gradient(135deg,#0d2340,#1a4a7a);border-radius:16px;padding:24px 26px;margin-bottom:18px;color:#fff}
+.ancv-block h3{font-size:19px;margin-bottom:8px}
+.ancv-block p{font-size:13px;color:rgba(255,255,255,.58);line-height:1.65;margin-bottom:16px;max-width:480px;font-family:Arial,sans-serif}
+.ancv-steps{display:flex;gap:10px;flex-wrap:wrap}
+.ancv-step{background:rgba(255,255,255,.09);border:1px solid rgba(200,168,75,.28);border-radius:10px;padding:10px 14px;flex:1;min-width:140px;font-size:13px;color:rgba(255,255,255,.78);font-weight:500;font-family:Arial,sans-serif}
+.aide-box{background:#fffbf0;border:1px solid rgba(200,168,75,.4);border-radius:10px;padding:12px 16px;margin-bottom:20px;display:flex;gap:9px;font-size:12px;color:#7a6020;line-height:1.6;font-family:Arial,sans-serif}
+.heb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px;margin-bottom:20px}
+.heb-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(13,35,64,.08)}
+.heb-top{height:70px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.heb-body{padding:14px 16px}
+.heb-body h4{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:5px}
+.heb-body p{font-size:12px;color:#5a6a7e;line-height:1.5;margin-bottom:8px;font-family:Arial,sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:3px}
+.tag{font-size:10px;background:#eef2f7;color:#163a5f;padding:2px 7px;border-radius:5px;font-weight:500;font-family:Arial,sans-serif}
+/* Horaires fermé jeudi matin */
+.horaires-note{font-size:11px;color:#c0392b;font-weight:600;font-family:Arial,sans-serif}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">⚓ COS Brest Métropole</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="show(0)">🏠 Accueil</button>
+    <button class="nav-tab" onclick="show(1)">🎟 Billetterie</button>
+    <button class="nav-tab" onclick="show(2)">📋 Sur commande</button>
+    <button class="nav-tab" onclick="show(3)">🎢 Loisirs</button>
+    <button class="nav-tab" onclick="show(4)">⛵ Îles &amp; Nature</button>
+    <button class="nav-tab" onclick="show(5)">🤝 Partenaires</button>
+    <button class="nav-tab" onclick="show(6)">🏖 Vacances</button>
+  </div>
+  <div class="nav-contact">📞 02 98 33 53 90<br>62 rue de Glasgow, Brest</div>
+</nav>
+
+<!-- ═══════════════════ ACCUEIL ═══════════════════ -->
+<div class="page active" id="p0">
+<div class="hero">
+  <div class="hero-badge">⚓ Catalogue adhérents 2025–2026</div>
+  <h1>Tous vos avantages<br><span>COS Brest</span></h1>
+  <p class="hero-sub">Comité des Œuvres Sociales de Brest Métropole<br>Cinémas · Loisirs · Piscines · Îles · Parcs · Vacances</p>
+  <div class="hero-cards">
+    <div class="hero-card" onclick="show(1)"><div class="ec">🎬</div><div class="et">Billetterie</div><div class="es">Cinémas, piscines…</div></div>
+    <div class="hero-card" onclick="show(2)"><div class="ec">📋</div><div class="et">Sur commande</div><div class="es">Rinkla, Thalasso, Spa…</div></div>
+    <div class="hero-card" onclick="show(3)"><div class="ec">🎢</div><div class="et">Loisirs</div><div class="es">Parcs, sports, aventure…</div></div>
+    <div class="hero-card" onclick="show(4)"><div class="ec">⛵</div><div class="et">Îles &amp; Nature</div><div class="es">Penn Ar Bed, Branféré…</div></div>
+    <div class="hero-card" onclick="show(5)"><div class="ec">🤝</div><div class="et">Partenaires</div><div class="es">Loisirs, maison, sports…</div></div>
+    <div class="hero-card" onclick="show(6)"><div class="ec">🏖</div><div class="et">Vacances &amp; ANCV</div><div class="es">Chèques, hébergements…</div></div>
+  </div>
+  <div class="info-box">
+    <strong>💡 3 niveaux de tarifs :</strong><br>
+    <strong class="w">Tarif Public</strong> — prix prestataire sans réduction &nbsp;|&nbsp;
+    <strong class="w">Tarif CE</strong> — adhérents retraités &amp; vacataires (limite 10/mois) &nbsp;|&nbsp;
+    <strong>Tarif COS Bonifié ⭐</strong> — adhérents actifs inscrits au COS, soumis à quota annuel<br><br>
+    <strong class="w">📋 Billetterie sur commande</strong> — le COS commande pour vous, vous recevez la contre-marque par mail.<br><br>
+    <strong class="w">🕐 Horaires COS :</strong> lun. mer. ven. 10h–16h · jeu. 13h30–16h <span style="color:#e8c97a">(fermé jeudi matin)</span>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ BILLETTERIE ═══════════════════ -->
+<div class="page" id="p1">
+<div class="sect-bg">
+  <div class="sect-header">
+    <div class="sect-label">🎟 Section 1 / 5</div>
+    <div class="sect-title">Billetterie — Cinémas &amp; Piscines</div>
+    <div class="sect-bar"></div>
+  </div>
+  <div class="sect-body">
+
+    <div class="group">
+      <div class="group-title"><span class="gi">🎬</span><span>Cinémas</span></div>
+      <div class="cards-grid">
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🎥</span><span class="card-badge">Multiplexe &amp; Capucins</span></div>
+          <div class="card-body">
+            <div class="card-nom">Cinéma Pathé</div>
+            <div class="card-adr">Multiplexe Brest &amp; Ateliers des Capucins</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Multiplexe</td><td><span class="t-pub">14.60€</span></td><td><span class="t-cos">8.00€</span><br><span class="t-eco">-45%</span><div class="t-quota">10 billets/mois</div></td></tr>
+              <tr><td>Capucins</td><td><span class="t-pub">15.60€</span></td><td><span class="t-cos">8.00€</span><br><span class="t-eco">-49%</span><div class="t-quota">10 billets/mois</div></td></tr>
+            </tbody></table>
+            <div class="card-note">⚠️ Séances standards. Supplément 3D/4DX/IMAX/ScreenX/Dolby à régler au cinéma.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🎬</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">CGR Celtic</div>
+            <div class="card-adr">187 Rue Jean Jaurès, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Place</td><td><span class="t-pub">10.60€</span></td><td><span class="t-ce">7.00€</span></td><td><span class="t-cos">6.20€</span><br><span class="t-eco">-42%</span><div class="t-quota">10 billets/mois</div></td></tr>
+            </tbody></table>
+            <div class="card-note">⚠️ Séances standards uniquement.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🎞</span><span class="card-badge">Art &amp; Essai</span></div>
+          <div class="card-body">
+            <div class="card-nom">Cinéma Les Studios</div>
+            <div class="card-adr">136 Rue Jean Jaurès, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Place</td><td><span class="t-pub">8.50€</span></td><td><span class="t-cos">4.00€</span><br><span class="t-eco">-53%</span><div class="t-quota">10 billets/mois</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🎭</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">Cinéma L'Image</div>
+            <div class="card-adr">10 pl Amédée Frézier, 29470 Plougastel-Daoulas</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Place</td><td><span class="t-pub">7.00€</span></td><td><span class="t-ce">4.00€</span></td><td><span class="t-cos">3.50€</span><br><span class="t-eco">-50%</span><div class="t-quota">10 billets/mois</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🌟</span><span class="card-badge">Brest</span></div>
+          <div class="card-body">
+            <div class="card-nom">Ciné Galaxy</div>
+            <div class="card-adr">Brest</div>
+            <div class="card-note">Tarifs disponibles directement au COS<br>📞 02 98 33 53 90</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title"><span class="gi">🏊</span><span>Piscines Spadium — Cartes 10 entrées</span></div>
+      <div class="cards-grid">
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🏊</span><span class="card-badge">18 mois · Carte 2€</span></div>
+          <div class="card-body">
+            <div class="card-nom">Spadium Brest Métropole</div>
+            <div class="card-adr">Bd Léopold Maissin, 29480 Le Relecq-Kerhuon</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Adulte (x10)</td><td><span class="t-pub">49€</span></td><td><span class="t-ce">45€</span></td><td><span class="t-cos">35€</span><br><span class="t-eco">-29%</span><div class="t-quota">2 cartes/an</div></td></tr>
+              <tr><td>Enfant (x10)</td><td><span class="t-pub">40€</span></td><td><span class="t-ce">36€</span></td><td><span class="t-cos">36€</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🏊</span><span class="card-badge">12 mois · Carte 2€</span></div>
+          <div class="card-body">
+            <div class="card-nom">Spadium Saint-Renan</div>
+            <div class="card-adr">Pl. Dr Paul Guyader, 29290 Saint-Renan</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Adulte (x10)</td><td><span class="t-pub">50€</span></td><td><span class="t-ce">45.60€</span></td><td><span class="t-cos">32.50€</span><br><span class="t-eco">-35%</span><div class="t-quota">2 cartes/an</div></td></tr>
+              <tr><td>Enfant (x10)</td><td><span class="t-pub">40€</span></td><td><span class="t-ce">36.10€</span></td><td><span class="t-cos">36.10€</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🏊</span><span class="card-badge">12 mois · Carte 4€</span></div>
+          <div class="card-body">
+            <div class="card-nom">Spadium Lesneven (Abers)</div>
+            <div class="card-adr">Rue de l'Hippodrome, 29260 Lesneven</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Adulte (x10)</td><td><span class="t-pub">50€</span></td><td><span class="t-ce">42.50€</span></td><td><span class="t-cos">32.50€</span><br><span class="t-eco">-35%</span><div class="t-quota">2 cartes/an</div></td></tr>
+              <tr><td>Enfant (x10)</td><td><span class="t-pub">41€</span></td><td><span class="t-ce">34.50€</span></td><td><span class="t-cos">34.50€</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="white-box">
+      <h3>📋 Comment acheter ?</h3>
+      <p>Rendez-vous au <strong>62 rue de Glasgow, Brest</strong> avec votre carte d'adhérent. Lun. mer. ven. 10h–16h · Jeu. 13h30–16h <strong style="color:#c0392b">(fermé jeudi matin)</strong>.<br>Tél : <strong>02 98 33 53 90</strong> · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6605090812070512260509154b0414031512480014">[email&#160;protected]</a> · cos-brest.fr (identifiant : COS)</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ BILLETTERIE SUR COMMANDE ═══════════════════ -->
+<div class="page" id="p2">
+<div class="sect-bg">
+  <div class="sect-header">
+    <div class="sect-label">📋 Section 2 / 5</div>
+    <div class="sect-title">Billetterie sur commande</div>
+    <div class="sect-bar"></div>
+  </div>
+  <div class="sect-body">
+
+    <div class="white-box" style="margin-bottom:20px;background:#fff8e8;border:1px solid rgba(200,168,75,.4)">
+      <h3 style="color:#7a5a00">📌 Comment ça marche ?</h3>
+      <p style="color:#7a5a00">Les contre-marques ne sont pas disponibles directement au COS. Suite à votre passage, <strong>le COS commande auprès du prestataire</strong> vos billets. Vous recevez votre contre-marque <strong>directement par mail</strong>. Pensez à vous munir d'un justificatif (carte COS, fiche de paie…) et à respecter le quota.</p>
+    </div>
+
+    <div class="cards-grid wide">
+
+      <!-- RINKLA -->
+      <div class="card">
+        <div class="card-head"><span class="emoji">⛸</span><span class="card-badge">Patinoire</span></div>
+        <div class="card-body">
+          <div class="card-nom">Rinkla Stadium</div>
+          <div class="card-adr">Brest</div>
+          <div class="commande-badge">📋 Sur commande · Quota 2 cartes/an</div>
+          <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE Retraités</th><th>COS ⭐ Actifs</th></tr></thead><tbody>
+            <tr><td>Carte 10 entrées + patins</td><td><span class="t-pub">82€</span></td><td><span class="t-ce">64€</span></td><td><span class="t-cos">44€</span><br><span class="t-eco">-46%</span></td></tr>
+            <tr><td>Carte 10 entrées sans patins</td><td><span class="t-pub">57€</span></td><td><span class="t-ce">47€</span></td><td><span class="t-cos">33€</span><br><span class="t-eco">-42%</span></td></tr>
+          </tbody></table>
+          <div class="card-note">🎿 Offre directe sur présentation carte COS au Rinkla Stadium :
+• 7.20€ / entrée avec location de patins
+• 5.00€ / entrée sans location de patins</div>
+        </div>
+      </div>
+
+      <!-- SENSAS -->
+      <div class="card">
+        <div class="card-head"><span class="emoji">🎉</span><span class="card-badge">Loisirs insolites</span></div>
+        <div class="card-body">
+          <div class="card-nom">Sensas Brest</div>
+          <div class="card-adr">Brest</div>
+          <div class="commande-badge">📋 Sur commande</div>
+          <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE Adhérents actifs et retraités</th></tr></thead><tbody>
+            <tr><td>Adulte</td><td><span class="t-pub">30€</span></td><td><span class="t-cos" style="font-size:13px">25€</span><br><span class="t-eco">-17%</span></td></tr>
+            <tr><td>Enfant (7–13 ans)</td><td><span class="t-pub">26€</span></td><td><span class="t-cos" style="font-size:13px">21€</span><br><span class="t-eco">-19%</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <!-- RELAIS THALASSO -->
+      <div class="card">
+        <div class="card-head"><span class="emoji">💆</span><span class="card-badge">Thalasso &amp; Spa</span></div>
+        <div class="card-body">
+          <div class="card-nom">Relais Thalasso</div>
+          <div class="card-adr">Bénodet (29)</div>
+          <div class="commande-badge">📋 Sur commande · Commande jeudi / Réception lundi</div>
+          <table class="tarifs"><thead><tr><th>Formule</th><th>Semaine CE</th><th>Week-end CE</th></tr></thead><tbody>
+            <tr><td>Bulle Lunch &amp; Spa<br><small style="color:#888;font-weight:normal">1 soin + repas midi</small></td><td><span class="t-cos" style="font-size:12px">73€</span></td><td><span class="t-cos" style="font-size:12px">82€</span></td></tr>
+            <tr><td>Bulle Évasion<br><small style="color:#888;font-weight:normal">2 soins + bain + enveloppement</small></td><td><span class="t-cos" style="font-size:12px">84€</span></td><td><span class="t-cos" style="font-size:12px">92€</span></td></tr>
+            <tr><td>Bulle Émotion<br><small style="color:#888;font-weight:normal">3 soins + massage + pluie marine</small></td><td><span class="t-cos" style="font-size:12px">128€</span></td><td><span class="t-cos" style="font-size:12px">139€</span></td></tr>
+            <tr><td>Pause Marine (2j/1n)</td><td><span class="t-cos" style="font-size:12px">289€/pers (solo)<br>189€/pers (duo)</span></td><td>—</td></tr>
+            <tr><td>Escapade Bénodet (3j/2n)</td><td><span class="t-cos" style="font-size:12px">614€ solo<br>420€/pers duo</span></td><td><span class="t-cos" style="font-size:12px">729€ solo<br>500€/pers duo</span></td></tr>
+          </tbody></table>
+          <div class="card-note">Option chambre seule : +30€</div>
+        </div>
+      </div>
+
+      <!-- VALDYS -->
+      <div class="card">
+        <div class="card-head"><span class="emoji">🌊</span><span class="card-badge">Hôtel Thalasso &amp; Spa</span></div>
+        <div class="card-body">
+          <div class="card-nom">Valdys</div>
+          <div class="card-adr">Hôtel Thalasso &amp; Spa, Bretagne</div>
+          <div class="commande-badge">📋 Sur commande · Commande jeudi / Réception lundi</div>
+          <table class="tarifs"><thead><tr><th>Formule</th><th>Semaine CE</th><th>Week-end CE</th></tr></thead><tbody>
+            <tr><td>Pass Découverte<br><small style="color:#888;font-weight:normal">1 soin hydrothérapie + repas</small></td><td><span class="t-cos" style="font-size:12px">70€</span></td><td><span class="t-cos" style="font-size:12px">88€</span></td></tr>
+            <tr><td>Pass Massage<br><small style="color:#888;font-weight:normal">Massage Zen ou Shiatsu + repas</small></td><td><span class="t-cos" style="font-size:12px">82€</span></td><td><span class="t-cos" style="font-size:12px">102€</span></td></tr>
+            <tr><td>Pass Cocooning (2j/1n)<br><small style="color:#888;font-weight:normal">4 soins, pension complète</small></td><td><span class="t-cos" style="font-size:12px">321€ / 1 pers<br>542€ / 2 pers</span></td><td><span class="t-cos" style="font-size:12px">354€ / 1 pers<br>608€ / 2 pers</span></td></tr>
+          </tbody></table>
+          <div class="card-note">• Supplément chambre seule : +50€
+• 10% de remise sur les soins à la carte
+• Pass à présenter à votre arrivée</div>
+        </div>
+      </div>
+
+      <!-- LA RECOUVRANCE -->
+      <div class="card">
+        <div class="card-head"><span class="emoji">⛵</span><span class="card-badge">Voilier historique</span></div>
+        <div class="card-body">
+          <div class="card-nom">La Recouvrance</div>
+          <div class="card-adr">Goélette historique — Brest</div>
+          <div class="commande-badge">📋 Sur commande · Tarif CE actifs et retraités</div>
+          <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE Adhérents</th></tr></thead><tbody>
+            <tr><td>Pass ½ journée — Adulte</td><td><span class="t-pub">57€</span></td><td><span class="t-cos" style="font-size:12px">51€</span><br><span class="t-eco">-11%</span></td></tr>
+            <tr><td>Pass ½ journée — Enfant</td><td><span class="t-pub">30€</span></td><td><span class="t-cos" style="font-size:12px">27€</span><br><span class="t-eco">-10%</span></td></tr>
+            <tr><td>Pass journée — Adulte</td><td><span class="t-pub">113€</span></td><td><span class="t-cos" style="font-size:12px">102€</span><br><span class="t-eco">-10%</span></td></tr>
+            <tr><td>Pass journée — Enfant</td><td><span class="t-pub">59€</span></td><td><span class="t-cos" style="font-size:12px">53€</span><br><span class="t-eco">-10%</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <!-- DISNEYLAND PARIS -->
+      <div class="card">
+        <div class="card-head"><span class="emoji">🏰</span><span class="card-badge">Parc à thème · Paris</span></div>
+        <div class="card-body">
+          <div class="card-nom">Disneyland Paris</div>
+          <div style="background:#fff3cd;border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:11px;color:#856404;font-family:Arial,sans-serif">
+            ⏳ <strong>En attente de validation Disneyland</strong> — Le lien ne fonctionne pas pour le moment
+          </div>
+          <div style="background:#eef2f7;border-radius:8px;padding:9px 12px;margin-bottom:8px;font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">
+            🔗 <a href="https://tickets.disneylandparis.com/fr-fr/tickets-tarifs-cse-collectivites" target="_blank" style="color:#c0392b;word-break:break-all">https://tickets.disneylandparis.com/fr-fr/tickets-tarifs-cse-collectivites</a>
+          </div>
+          <div class="card-note">📞 Renseignements au COS — 02 98 33 53 90</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="white-box">
+      <h3>📋 Où acheter ?</h3>
+      <p>Billets en vente directement au <strong>COS — 62 rue de Glasgow, 29200 Brest</strong>. Lun. mer. ven. 10h–16h · Jeu. 13h30–16h. Tél : <strong>02 98 33 53 90</strong>.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ LOISIRS ═══════════════════ -->
+<div class="page" id="p3">
+<div class="sect-bg">
+  <div class="sect-header">
+    <div class="sect-label">🎢 Section 3 / 5</div>
+    <div class="sect-title">Loisirs — Intérieurs &amp; Extérieurs</div>
+    <div class="sect-bar"></div>
+  </div>
+  <div class="sect-body">
+
+    <div class="group">
+      <div class="group-title"><span class="gi">🏠</span><span>Loisirs Intérieurs</span></div>
+      <div class="cards-grid">
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🎳</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">Master Bowling</div>
+            <div class="card-adr">33 Rue Évariste Galois, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Partie</td><td><span class="t-pub">7€</span></td><td><span class="t-ce">4.90€</span></td><td><span class="t-cos">3.60€</span><br><span class="t-eco">-49%</span><div class="t-quota">20/actif/an · 10/mois</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🧗</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">The Roof — Escalade</div>
+            <div class="card-adr">6 rue Augustin Morvan, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Adulte</td><td><span class="t-pub">12€</span></td><td><span class="t-ce">8.10€</span></td><td><span class="t-cos">4.30€</span><br><span class="t-eco">-64%</span><div class="t-quota">6 actif + 2 ayant droit adulte/an</div></td></tr>
+              <tr><td>Enfant (6–17 ans)</td><td><span class="t-pub">8.50€</span></td><td><span class="t-ce">6.30€</span></td><td><span class="t-cos">4.30€</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🔫</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">Laser Game Brest</div>
+            <div class="card-adr">51 Rue Yves Collet, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Partie</td><td><span class="t-pub">8€</span></td><td><span class="t-ce">5.50€</span></td><td><span class="t-cos">5.00€</span><br><span class="t-eco">-38%</span><div class="t-quota">10/actif/an</div></td></tr>
+            </tbody></table>
+            <div class="card-note">📞 02 98 80 00 00</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🔫</span><span class="card-badge">Tarif CE</span></div>
+          <div class="card-body">
+            <div class="card-nom">Laser Game Evolution</div>
+            <div class="card-adr">64 Rue de Gouesnou, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Partie</td><td><span class="t-pub">8€</span></td><td><span class="t-cos">5.00€</span><br><span class="t-eco">-38%</span><div class="t-quota">10/mois</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🥽</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">Virtual Room</div>
+            <div class="card-adr">Ateliers des Capucins, 25 Rue de Pontaniou, Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Session VR</td><td><span class="t-pub">30€</span></td><td><span class="t-ce">22€</span></td><td><span class="t-cos">17€</span><br><span class="t-eco">-43%</span><div class="t-quota">6/actif/an</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🏎</span><span class="card-badge">Multi-activités</span></div>
+          <div class="card-body">
+            <div class="card-nom">Speed Park</div>
+            <div class="card-adr">63 Rue Amiral Desfosses, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>1 ticket</td><td><span class="t-pub">7€–25€</span></td><td><span class="t-cos">5.30€</span><br><span class="t-eco">jusqu'à -79%</span><div class="t-quota">10/mois</div></td></tr>
+            </tbody></table>
+            <div class="card-note">Karting · VR · Bowling · Laser · Karaoké</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🤸</span><span class="card-badge">Tarif CE</span></div>
+          <div class="card-body">
+            <div class="card-nom">Brest Jump Park</div>
+            <div class="card-adr">19 Rue Saint-Jacques, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Entrée</td><td><span class="t-pub">13€</span></td><td><span class="t-cos">11€</span><br><span class="t-eco">-15%</span><div class="t-quota">10/mois</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🏁</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">Brest Karting Électrique</div>
+            <div class="card-adr">35 Av. 1ère Dfl, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>8 min (7 ans+)</td><td><span class="t-pub">16€</span></td><td><span class="t-ce">12€</span></td><td><span class="t-cos">7.50€</span><br><span class="t-eco">-53%</span><div class="t-quota">15/actif/an · 10/mois</div></td></tr>
+            </tbody></table>
+            <div class="card-note">📞 02 98 30 14 26</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🎾</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">Squash Club de Brest</div>
+            <div class="card-adr">108 rue Hoche, 29200 Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>10h Creuses*</td><td><span class="t-pub">70€</span></td><td><span class="t-ce">67€</span></td><td><span class="t-cos">52€</span><br><span class="t-eco">-26%</span><div class="t-quota">2/actif/an</div></td></tr>
+              <tr><td>10h Pleines**</td><td><span class="t-pub">95€</span></td><td><span class="t-ce">91€</span></td><td><span class="t-cos">76€</span></td></tr>
+            </tbody></table>
+            <div class="card-note">*Creuses : 9h45–12h, 13h30–18h, 21h–22h30
+**Pleines : 12h–13h30, 18h–21h</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🌊</span><span class="card-badge">Tarif CE</span></div>
+          <div class="card-body">
+            <div class="card-nom">70.8 by Océanopolis</div>
+            <div class="card-adr">Les Ateliers des Capucins, Brest</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Enfant (3–17 ans)</td><td><span class="t-pub">6€</span></td><td><span class="t-cos">4€</span><br><span class="t-eco">-33%</span><div class="t-quota">10/mois</div></td></tr>
+              <tr><td>Adulte</td><td><span class="t-pub">9€</span></td><td><span class="t-cos">7€</span><br><span class="t-eco">-22%</span><div class="t-quota">10/mois</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🐠</span><span class="card-badge">Réouverture</span></div>
+          <div class="card-body">
+            <div class="card-nom">Océanopolis</div>
+            <div class="card-adr">Port du Moulin Blanc, 29200 Brest</div>
+            <div class="card-note">⏳ En attente de réouverture intégrale</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title"><span class="gi">🌿</span><span>Loisirs Extérieurs</span></div>
+      <div class="cards-grid">
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🎡</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">La Récré des 3 Curés</div>
+            <div class="card-adr">Lieu-dit les 3 Curés, 29290 Milizac</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Entrée</td><td><span class="t-pub">25€</span></td><td><span class="t-ce">19.50€</span></td><td><span class="t-cos">13€</span><br><span class="t-eco">-48%</span><div class="t-quota">8/actif/an · 10/mois</div></td></tr>
+            </tbody></table>
+            <div class="card-note">🆕 Carte annuelle nominative 2026 disponible au COS (date &amp; tarif à venir).</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">💦</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">Aqua West Park</div>
+            <div class="card-adr">Ty Colo, 29290 Saint-Renan</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>Pass Aventure</td><td><span class="t-pub">15€</span></td><td><span class="t-ce">13€</span></td><td><span class="t-cos">9€</span><br><span class="t-eco">-40%</span><div class="t-quota">6/actif/an · 10/mois</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🏎</span><span class="card-badge">Tarif CE</span></div>
+          <div class="card-body">
+            <div class="card-nom">Kart Ouest</div>
+            <div class="card-adr">Villeneuve Stadium, 29810 Ploumoguer</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>8 min (7 ans+)</td><td><span class="t-pub">14€</span></td><td><span class="t-cos">12€</span><br><span class="t-eco">-14%</span><div class="t-quota">10/mois</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🏄</span><span class="card-badge">Tarif CE</span></div>
+          <div class="card-body">
+            <div class="card-nom">Wakepark</div>
+            <div class="card-adr">All. du Chemin de Fer, 29290 Saint-Renan</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>1h00 (10–12 ans+)</td><td><span class="t-pub">20€</span></td><td><span class="t-cos">16€</span><br><span class="t-eco">-20%</span><div class="t-quota">10/mois</div></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span class="emoji">🌲</span><span class="card-badge">3 tarifs</span></div>
+          <div class="card-body">
+            <div class="card-nom">Fun Park Dirinon</div>
+            <div class="card-adr">La Grange, 29460 Dirinon</div>
+            <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+              <tr><td>+ 1m30</td><td><span class="t-pub">20€</span></td><td><span class="t-ce">16€</span></td><td><span class="t-cos">9€</span><br><span class="t-eco">-55%</span><div class="t-quota">4 actif + 2 ayant droit adulte/an</div></td></tr>
+              <tr><td>– 1m30</td><td><span class="t-pub">15€</span></td><td><span class="t-ce">11€</span></td><td><span class="t-cos">6€</span><br><span class="t-eco">-60%</span></td></tr>
+            </tbody></table>
+            <div class="card-note">Gants obligatoires (mitaines/laine interdits). Vente sur place : 2.50€</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ ÎLES & NATURE ═══════════════════ -->
+<div class="page" id="p4">
+<div class="sect-bg">
+  <div class="sect-header">
+    <div class="sect-label">⛵ Section 4 / 5</div>
+    <div class="sect-title">Pass'port pour les Îles &amp; Nature</div>
+    <div class="sect-bar"></div>
+  </div>
+  <div class="sect-body">
+    <div class="cards-grid wide">
+
+      <div class="card">
+        <div class="card-head"><span class="emoji">⛴</span><span class="card-badge">3 tarifs</span></div>
+        <div class="card-body">
+          <div class="card-nom">Penn Ar Bed</div>
+          <div class="card-adr">Quai Georges Lombard, 29200 Brest</div>
+          <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+            <tr><td>Adulte A/R</td><td><span class="t-pub">33€</span></td><td><span class="t-ce">28€</span></td><td><span class="t-cos">20€</span><br><span class="t-eco">-39%</span><div class="t-quota">4 actif + 2 ayant droit adulte/an</div></td></tr>
+            <tr><td>Enfant 4–17 ans A/R</td><td><span class="t-pub">22€</span></td><td><span class="t-ce">20€</span></td><td><span class="t-cos">14€</span><br><span class="t-eco">-36%</span><div class="t-quota">2/ayant droit enfant/an</div></td></tr>
+          </tbody></table>
+          <div class="card-note">⚠️ Haute saison (juil-août) : +9.50€ adulte à régler en gare maritime.
+🏝 Ouessant, Molène, Île de Sein
+📞 02 98 80 80 80</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="emoji">🚢</span><span class="card-badge">3 tarifs</span></div>
+        <div class="card-body">
+          <div class="card-nom">Compagnie Océane</div>
+          <div class="card-adr">Belle-Île, Houat, Hoëdic, Île de Groix</div>
+          <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+            <tr><td>Adulte A/R</td><td><span class="t-pub">à partir 37.60€</span></td><td><span class="t-ce">30€</span></td><td><span class="t-cos">21€</span><br><span class="t-eco">jusqu'à -44%</span><div class="t-quota">6 billets/an</div></td></tr>
+          </tbody></table>
+          <div class="card-note">Réservation obligatoire 1 semaine avant : 0 820 056 156
+Bon d'échange à échanger 20 min avant départ.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="emoji">🦏</span><span class="card-badge">3 tarifs</span></div>
+        <div class="card-body">
+          <div class="card-nom">Parc Animalier de Branféré</div>
+          <div class="card-adr">56190 Le Guerno (Morbihan)</div>
+          <table class="tarifs"><thead><tr><th></th><th>Public</th><th>CE</th><th>COS ⭐</th></tr></thead><tbody>
+            <tr><td>Adulte — Été</td><td><span class="t-pub">29.90€</span></td><td><span class="t-ce">24€</span></td><td><span class="t-cos">18€</span><br><span class="t-eco">-40%</span><div class="t-quota">4 actif + 2 ayant droit adulte/an</div></td></tr>
+            <tr><td>Adulte — Prtps/Automne</td><td><span class="t-pub">27.90€</span></td><td><span class="t-ce">24€</span></td><td><span class="t-cos">18€</span></td></tr>
+            <tr><td>Adulte — Hiver</td><td><span class="t-pub">22.90€</span></td><td><span class="t-ce">24€</span></td><td><span class="t-cos">18€</span></td></tr>
+            <tr><td>Enfant (3–11 ans)</td><td><span class="t-pub">22.90€</span></td><td><span class="t-ce">18€</span></td><td><span class="t-cos">13.50€</span><br><span class="t-eco">-41%</span><div class="t-quota">2/ayant droit enfant/an</div></td></tr>
+          </tbody></table>
+          <div class="card-note">1200 animaux · Parcabout · École Nicolas Hulot · Limite 10/mois</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="white-box">
+      <h3>📋 Comment obtenir vos billets ?</h3>
+      <p>Vente directement au <strong>COS — 62 rue de Glasgow, 29200 Brest</strong>. Munissez-vous d'un justificatif (carte COS, fiche de paie…) et respectez les quotas. Tél : <strong>02 98 33 53 90</strong>.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ PARTENAIRES ═══════════════════ -->
+<div class="page" id="p5">
+<div class="sect-bg">
+  <div class="sect-header">
+    <div class="sect-label">🤝 Section 5 / 6</div>
+    <div class="sect-title">Partenaires</div>
+    <div class="sect-bar"></div>
+  </div>
+  <div class="sect-body">
+
+    <div class="white-box" style="margin-bottom:20px;background:#fff8e8;border:1px solid rgba(200,168,75,.4)">
+      <h3 style="color:#7a5a00">💳 Réductions directes chez les partenaires</h3>
+      <p style="color:#7a5a00">Tous ces avantages sont accordés <strong>sur présentation de la carte COS</strong> directement auprès du prestataire, sauf mention contraire (code promo ou offre directe en caisse).</p>
+    </div>
+
+
+    <!-- MAISON & SERVICES -->
+    <div class="group">
+      <div class="group-title"><span class="gi">🏡</span><span>Maison &amp; Services</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">🎨</span><span class="card-badge">Décoration</span></div><div class="card-body">
+          <div class="card-nom">Laurie Arzel — Décoration d'intérieur</div>
+          <div class="card-adr">Secteur Brest, Morlaix et Quimper</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-20%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur toutes les prestations de décoration et organisation d'intérieur</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🖌</span><span class="card-badge">Peinture</span></div><div class="card-body">
+          <div class="card-nom">Atmosphere Peinture</div>
+          <div class="card-adr">19 r Roger Salengro, 29200 Brest — 06 32 21 61 94</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:13px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif">Remise TVA statutaire + remise COS 10%</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🏠</span><span class="card-badge">Décoration</span></div><div class="card-body">
+          <div class="card-nom">Le Comptoir Seigneurie Gauthier</div>
+          <div class="card-adr">74 Bd Michel Briant, 29490 Guipavas</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-20%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur tout le magasin</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🎨</span><span class="card-badge">Revêtements</span></div><div class="card-body">
+          <div class="card-nom">Solmur</div>
+          <div class="card-adr">ZAC de Kergaradec, 31 Av. Baron Lacrosse, 29850 Gouesnou</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur tout le magasin (hors Quickstep &amp; Little Green).</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🖼</span><span class="card-badge">Peinture</span></div><div class="card-body">
+          <div class="card-nom">Tollens / Zolpan</div>
+          <div class="card-adr">59 Rue Amiral Romain Desfosses, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">Jusqu'à -20%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les prix TTC des peintures Tollens et Zolpan. Non cumulable.</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🍳</span><span class="card-badge">Cuisines</span></div><div class="card-body">
+          <div class="card-nom">Cuisines Le Normand</div>
+          <div class="card-adr">3 Rue Chp de Foire, 29470 Plougastel-Daoulas</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-20%</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">💨</span><span class="card-badge">VMC &amp; VMI</span></div><div class="card-body">
+          <div class="card-nom">Les Compagnons du Vent</div>
+          <div class="card-adr">170 rue Jean Monnet, 29490 Guipavas — 02 98 42 85 52</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le forfait entretien VMC et VMI</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔥</span><span class="card-badge">Énergie</span></div><div class="card-body">
+          <div class="card-nom">Mon Atout Énergie</div>
+          <div class="card-adr">246 Rue Antoine Lavoisier, 29860 Plabennec — 02 98 01 01 01</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les contrats d'entretien chaudières et pompe à chaleur</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <!-- LOCATIONS DE MATÉRIELS -->
+    <div class="group">
+      <div class="group-title"><span class="gi">🔧</span><span>Locations de Matériels</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">🎪</span><span class="card-badge">Réceptions</span></div><div class="card-body">
+          <div class="card-nom">Brest Location Réceptions</div>
+          <div class="card-adr">9 Rue de Kervézennec, 29200 Brest — 02 98 01 20 20</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-20%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les articles en location (hors formules, main d'œuvre, déplacement)</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🍽</span><span class="card-badge">Vaisselle</span></div><div class="card-body">
+          <div class="card-nom">Loc'Vaisselle</div>
+          <div class="card-adr">ZI de Kergaradec, 11 Av. Baron Lacrosse, 29850 Gouesnou</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les articles en location (non cumulable)</div>
+          </div>
+          <div class="card-note">💳 Carte COS + carte d'identité</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔨</span><span class="card-badge">Outillage</span></div><div class="card-body">
+          <div class="card-nom">Locoutils</div>
+          <div class="card-adr">Rue du Sénateur Pichon, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les articles en location (non cumulable)</div>
+          </div>
+          <div class="card-note">💳 Carte COS + carte d'identité</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">📦</span><span class="card-badge">Self-stockage</span></div><div class="card-body">
+          <div class="card-nom">Selfstock</div>
+          <div class="card-adr">15 rue de l'Eau Blanche, 29200 Brest — 02 30 05 73 54<br>2 rue du Rouillen, 29500 Ergué-Gabéric — 02 29 05 73 54</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le 1er loyer</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <!-- LOISIRS -->
+    <div class="group">
+      <div class="group-title"><span class="gi">🎯</span><span>Loisirs</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">🎨</span><span class="card-badge">Ateliers</span></div><div class="card-body">
+          <div class="card-nom">Wecandoo — Ateliers créatifs</div>
+          <div class="card-adr">Partout en France (céramique, cuir, bijoux, parfum, pâtisserie, brassage…)</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-8%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur vos réservations d'ateliers (hors carte cadeau)</div>
+          </div>
+          <div class="card-note">🏷 Code promo : <strong>COSBREST8</strong></div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🎮</span><span class="card-badge">Jeux &amp; Quiz</span></div><div class="card-body">
+          <div class="card-nom">Cube TV — Route Club</div>
+          <div class="card-adr">42 rue Glasgow, 29200 Brest — 02 98 00 68 94</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-20%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur toute réservation prise par téléphone</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🌲</span><span class="card-badge">Nature &amp; Sport</span></div><div class="card-body">
+          <div class="card-nom">Brest Forest Sport</div>
+          <div class="card-adr">Siège : 1 rue Neptune, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-5%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les tickets et inscriptions aux activités. Non cumulable avec d'autres réductions.</div>
+          </div>
+          <div class="card-note">🏷 Code réduction : <strong>CE</strong></div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🏄</span><span class="card-badge">Loisirs aquatiques</span></div><div class="card-body">
+          <div class="card-nom">La Playce</div>
+          <div class="card-adr">Zone de Kervilier, 29000 Quimper</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les activités + bowling à 5.50 €. Offre valable directement en caisse.</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🏰</span><span class="card-badge">Patrimoine</span></div><div class="card-body">
+          <div class="card-nom">Château &amp; Jardins de Kergroadez</div>
+          <div class="card-adr">29810 Brèles — 06 49 70 97 40</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les activités</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🧗</span><span class="card-badge">Jeux indoor</span></div><div class="card-body">
+          <div class="card-nom">Games Park Indoor</div>
+          <div class="card-adr">114 bd Plymouth, 29200 Brest<br>12 Rue Robert Schuman, 29480 Le Relecq-Kerhuon</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur l'entrée (hors formule anniversaire)</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🎪</span><span class="card-badge">Jeux enfants</span></div><div class="card-body">
+          <div class="card-nom">Circus</div>
+          <div class="card-adr">55 Chem. de Poul ar Feunteun, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:13px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif">-10% formule anniversaire<br>-20% entrées enfants</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🚗</span><span class="card-badge">Simulateur</span></div><div class="card-body">
+          <div class="card-nom">Le Coup de Volant Simulateur</div>
+          <div class="card-adr">305 rue du 19 mars 1962, 29800 Landerneau</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur toutes les prestations simulateurs</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <!-- MUSÉES -->
+    <div class="group">
+      <div class="group-title"><span class="gi">🏛</span><span>Musées</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">⚒</span><span class="card-badge">Argol</span></div><div class="card-body">
+          <div class="card-nom">Musée Vivant des Vieux Métiers</div>
+          <div class="card-adr">29560 Argol</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">4 € au lieu de 5 €</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🦆</span><span class="card-badge">Plougastel</span></div><div class="card-body">
+          <div class="card-nom">Musée du Pays de Plougastel</div>
+          <div class="card-adr">12 rue Louis Nicole, 29470 Plougastel</div>
+          <div style="background:#fff3cd;border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:11px;font-weight:700;color:#856404">⚠️ Fermeture jusqu'à juin 2026</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">4 € au lieu de 5 €</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">+ 5% de remise en boutique</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🎖</span><span class="card-badge">Plougonvelin</span></div><div class="card-body">
+          <div class="card-nom">Musée Mémoires 39-45</div>
+          <div class="card-adr">Le Prédic – Route de la Pointe Saint Mathieu, 29217 Plougonvelin</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">6.50 € au lieu de 8.50 €</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Tarif adhérent et conjoint</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <!-- SORTIES -->
+    <div class="group">
+      <div class="group-title"><span class="gi">🎭</span><span>Sorties &amp; Spectacles</span></div>
+      <div class="cards-grid">
+        <div class="card"><div class="card-head"><span class="emoji">🎤</span><span class="card-badge">Locmaria-Plouzané</span></div><div class="card-body">
+      <div class="card-nom">Cabaret Club</div>
+      <div class="card-adr">2460 route du Conquet – 29280 Locmaria-Plouzané — 02 98 45 65 48</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">🍽 <strong>-10%</strong> sur l'ensemble des dîners (tous les samedis de sept. à juin, hors soirées spéciales)</div>
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:5px">💃 <strong>-10%</strong> sur l'ensemble des dîners dansants programmés par le Cabaret Club (suivant agenda)</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">💃</span><span class="card-badge">Plougonvelin</span></div><div class="card-body">
+      <div class="card-nom">Keraudy — Centre de la Culture et des Congrès</div>
+      <div class="card-adr">Rue du Stade – 29217 Plougonvelin</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Application du tarif réduit.</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🎵</span><span class="card-badge">Plouguerneau</span></div><div class="card-body">
+      <div class="card-nom">Armorica</div>
+      <div class="card-adr">1 rue du Colombier – 29880 Plouguerneau</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-2,00 €</div>
+        <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">De réduction sur le tarif public.</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🎨</span><span class="card-badge">Landerneau</span></div><div class="card-body">
+      <div class="card-nom">L'Atelier Culturel</div>
+      <div class="card-adr">Place François Mitterrand – 29800 Landerneau</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Tarif CE sur la billetterie spectacle.</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🎸</span><span class="card-badge">Brest</span></div><div class="card-body">
+      <div class="card-nom">La Carène</div>
+      <div class="card-adr">30 rue Jean-Marie Le Bris, 29200 Brest</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Tarif CE sur réservation<br>Mar–Sam 14h–18h ou 14h–17h les soirs de concert</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🎶</span><span class="card-badge">Saint-Renan</span></div><div class="card-body">
+      <div class="card-nom">Maison Musicale — Musicadoré</div>
+      <div class="card-adr">L'Amphi, place du Dr Guyader, 29290 Saint-Renan</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Tarif réduit pour les concerts de la saison Musicadoré</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🎭</span><span class="card-badge">Guipavas</span></div><div class="card-body">
+      <div class="card-nom">L'Alizé</div>
+      <div class="card-adr">90 rue Commandant Challe, 29490 Guipavas</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Tarif réduit pour les spectacles organisés par Guipavas</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🎪</span><span class="card-badge">Le Relecq-Kerhuon</span></div><div class="card-body">
+      <div class="card-nom">Salle L'Astrolabe</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Application du tarif réduit.</div>
+      </div>
+      <div class="card-note">💳 Rens. au COS — 02 98 33 53 90</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🎭</span><span class="card-badge">Plougastel-Daoulas</span></div><div class="card-body">
+      <div class="card-nom">Aval Vor</div>
+      <div class="card-adr">135 route Santik Beneat, 29470 Plougastel-Daoulas</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Tarif réduit pour les spectacles organisés par Plougastel-Daoulas</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🎵</span><span class="card-badge">Landivisiau</span></div><div class="card-body">
+      <div class="card-nom">Service Culturel Landivisiau</div>
+      <div class="card-adr">Kerivoal – 29400 Landivisiau</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Tarif réduit pour les spectacles, valable pour <strong>2 adultes par séance</strong>.</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+      </div>
+    </div>
+
+    <!-- COMPAGNIES MARITIMES -->
+    <div class="group">
+      <div class="group-title"><span class="gi">⚓</span><span>Compagnies Maritimes</span></div>
+      <div class="cards-grid">
+        <div class="card"><div class="card-head"><span class="emoji">🚢</span><span class="card-badge">Roscoff</span></div><div class="card-body">
+      <div class="card-nom">Brittany Ferries</div>
+      <div class="card-adr">Port du Bloscon, 29680 Roscoff</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+        <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Appliqué automatiquement sur la réservation via le lien COS. Hors installation à bord, non cumulable avec les offres en cours.</div>
+      </div>
+      <div class="card-note">🔗 Réservation via le lien dédié COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">⛵</span><span class="card-badge">Brest</span></div><div class="card-body">
+      <div class="card-nom">Brest Ouest — Le Brestoa</div>
+      <div class="card-adr">Port du Moulin Blanc, 29200 Brest — 07 78 37 03 23</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">🚤 Balades commentées : <strong>-2.00 €</strong> sur le tarif</div>
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">⚓ Liaisons Le Fret–Brest (A/S ou A/R) : <strong>-0.50 €</strong> sur le tarif</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🛥</span><span class="card-badge">Bénodet</span></div><div class="card-body">
+      <div class="card-nom">Les Vedettes de l'Odet</div>
+      <div class="card-adr">2 Avenue de l'Odet, 29950 Bénodet</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+        <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les croisières l'Odet et Glénan. Réserver en ligne 1 semaine à l'avance.</div>
+        <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:6px">🏷 Code 2025 : <strong>5KX66</strong> · Code 2026 : <strong>6C613</strong></div>
+      </div>
+      <div class="card-note">🔗 Réservation en ligne avec code promo</div>
+    </div></div>
+    <div class="card"><div class="card-head"><span class="emoji">⛵</span><span class="card-badge">L'Hôpital-Camfrout</span></div><div class="card-body">
+      <div class="card-nom">Notre Dame de Rumengol</div>
+      <div class="card-adr">Association ANTEST – TI MEIN, 29460 L'Hôpital-Camfrout</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+        <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le prix public pour les navigations en rade à bord du vieux gréement monument historique.<br>Places à réserver à l'office de tourisme de Brest.</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+      </div>
+    </div>
+
+    <!-- AUTOMOBILE -->
+    <div class="group">
+      <div class="group-title"><span class="gi">🚗</span><span>Garages Automobiles, Contrôles techniques &amp; Permis</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">🔧</span><span class="card-badge">Brest — Garage</span></div><div class="card-body">
+          <div class="card-nom">Cejez Garage</div>
+          <div class="card-adr">9 Rue de Paris, 29200 Brest — 02 98 32 20 10</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-10%</strong> sur les vidanges</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Sur présentation de la carte COS <strong>à la prise de Rendez-vous</strong></div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🪟</span><span class="card-badge">Brest — Vitrage</span></div><div class="card-body">
+          <div class="card-nom">Glastint</div>
+          <div class="card-adr">19 Rue de l'Eau Blanche, 29200 Brest — 02 98 42 55 58</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-15%</strong> sur la pose d'un 3/4 ou d'un complet sur le prix affiché en boutique</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🛞</span><span class="card-badge">Brest — Garage</span></div><div class="card-body">
+          <div class="card-nom">Auto Primo</div>
+          <div class="card-adr">65 Rue Paul Masson, 29200 Brest — 02 98 44 43 66</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-15%</strong> sur les pièces hors pièces techniques</div>
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">Géomètre <strong>45,00 € au lieu de 65,00 €</strong></div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🛞</span><span class="card-badge">Guipavas — Pneumatiques</span></div><div class="card-body">
+          <div class="card-nom">Profil+</div>
+          <div class="card-adr">2 Rue Jules Janssen, 29490 Guipavas — 02 98 02 38 66</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Remise sur les pneus + <strong>-35%</strong> sur la main d'œuvre</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔩</span><span class="card-badge">Brest — Pièces auto</span></div><div class="card-body">
+          <div class="card-nom">Manche Océan Automobile</div>
+          <div class="card-adr">18 Rue de l'Eau Blanche, 29200 Brest — 02 98 41 29 88</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-15% à -35%</strong> sur un ensemble de pièces d'usure automobiles</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Plaquettes de freins, embrayages, courroies… Voir conditions en magasin</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔍</span><span class="card-badge">Brest — Contrôle technique</span></div><div class="card-body">
+          <div class="card-nom">AutoSécurité — Kerjean Vras</div>
+          <div class="card-adr">11 Rue Kerjean Vras, 29200 Brest — 02 98 44 33 44</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-13 €</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le contrôle technique</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔍</span><span class="card-badge">Brest — Contrôle technique</span></div><div class="card-body">
+          <div class="card-nom">AutoSécurité — Rue Bruat</div>
+          <div class="card-adr">31 Rue Bruat, 29200 Brest — 02 98 33 11 22</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le contrôle technique</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">📱 RDV en ligne avec le code : <strong>COS</strong></div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔍</span><span class="card-badge">Brest — Contrôle technique</span></div><div class="card-body">
+          <div class="card-nom">Auto Bilan 2000</div>
+          <div class="card-adr">9 rue de la Villeneuve, 29200 Brest — 02 98 41 70 88</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">📱 <strong>13 €</strong> pour un RDV en ligne sur la visite initiale</div>
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">🏢 <strong>10 €</strong> sur place sur la visite initiale</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔍</span><span class="card-badge">Brest — Contrôle technique</span></div><div class="card-body">
+          <div class="card-nom">Norisko</div>
+          <div class="card-adr">15 Rue de Kerbloas, 29200 Brest — 02 98 01 24 10</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10 €</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le contrôle technique</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔍</span><span class="card-badge">Brest — Contrôle technique</span></div><div class="card-body">
+          <div class="card-nom">AutoSUR — 2 centres</div>
+          <div class="card-adr">227 route de Gouesnou, 29200 Brest<br>175 Boulevard Plymouth, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-12,90 €</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le contrôle technique</div>
+          </div>
+          <div class="card-note">📞 Route de Gouesnou : 02 98 41 41 68 · Bd Plymouth : 02 98 05 05 44</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔍</span><span class="card-badge">Brest — Contrôle technique</span></div><div class="card-body">
+          <div class="card-nom">Securitest</div>
+          <div class="card-adr">185 rue Louis Harel de la Noé, 29200 Brest — 02 98 47 47 87</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le contrôle technique</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🎓</span><span class="card-badge">Brest — Permis de conduire</span></div><div class="card-body">
+          <div class="card-nom">Auto Moto Prestige</div>
+          <div class="card-adr">63 Rue Professeur Langevin, 29200 Brest — 02 98 37 06 28</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les forfaits</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <!-- SPORTS -->
+    <div class="group">
+      <div class="group-title"><span class="gi">🏅</span><span>Sports &amp; Fitness</span></div>
+      <div class="cards-grid">
+        <div class="card"><div class="card-head"><span class="emoji">🐴</span><span class="card-badge">Guilers</span></div><div class="card-body">
+      <div class="card-nom">Club sportif de Guilers</div>
+      <div class="card-adr">Rte de Treveoc, 29820 Guilers</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">10 à 25%</div>
+        <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur la pratique à l'année ou les stages pendant les vacances scolaires. Précisez votre appartenance au COS à l'inscription.</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">💪</span><span class="card-badge">Guipavas</span></div><div class="card-body">
+      <div class="card-nom">Elancia</div>
+      <div class="card-adr">365 avenue de Callington, 29490 Guipavas</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:11px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;margin-bottom:4px">OFFRE PERMANENTE</div>
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Formule FORME 12 mois : <strong>43.40 €</strong> au lieu de 49.00 €</div>
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Pack Elanc' &amp; vous : <strong>29.00 €</strong> au lieu de 49.00 €</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🏋</span><span class="card-badge">Brest / Guipavas</span></div><div class="card-body">
+      <div class="card-nom">KeepCool</div>
+      <div class="card-adr">87 Bd Michel Briand, 29490 Guipavas<br>30 Quai de la Douane, 29200 Brest<br>35 Av 1ère Dfl, 29200 Brest</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">StarterPack : <strong>49 €</strong> au lieu de 89 € sur formule Prime 12 mois</div>
+        <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">+ offre du moment</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🍊</span><span class="card-badge">Brest / Plougastel / Saint-Renan / Plouzané</span></div><div class="card-body">
+      <div class="card-nom">L'Orange Bleue</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+        <div style="background:#eef2f7;border-radius:8px;padding:8px 10px;font-size:11px;color:#0d2340;font-family:Arial,sans-serif">
+          <strong>Brest (44 r Aiguillon) + Plougastel (25 r Alain Colas)</strong><br>
+          Abo 12 mois : 29.90 €/mois (au lieu 34.90 €)<br>
+          Abo 25 mois : 1er mois 19.90 € puis 26.90 €/mois<br>
+          Pack adhérent : 60 € à l'inscription
+        </div>
+        <div style="background:#eef2f7;border-radius:8px;padding:8px 10px;font-size:11px;color:#0d2340;font-family:Arial,sans-serif">
+          <strong>Saint-Renan (CC Les Rives du Lac) + Plouzané (Rue des Myosotis)</strong><br>
+          -5 € / 4 semaines sur offres START/BOOST/PRIME<br>
+          Frais d'inscription : 30 € au lieu de 60 €
+        </div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🏃</span><span class="card-badge">Brest</span></div><div class="card-body">
+      <div class="card-nom">COSS — Corporadionsport</div>
+      <div class="card-adr">20 Rue Louise de Bettignies, 29200 Brest — 06 58 29 55 25</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+        <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le forfait 10 séances</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🧗</span><span class="card-badge">Brest</span></div><div class="card-body">
+      <div class="card-nom">Climb Up</div>
+      <div class="card-adr">Atelier des Capucins, 29200 Brest</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">✅ Location de matériel <strong>offerte</strong> lors des séances d'escalade</div>
+        <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">✅ 1 cours découverte <strong>offert</strong> sur réservation</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🏔</span><span class="card-badge">Gouesnou</span></div><div class="card-body">
+      <div class="card-nom">Vertical'Art</div>
+      <div class="card-adr">8 rue Baron Lacross, 29850 Gouesnou</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+        <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les entrées journées et les cartes 10 entrées pour les adultes</div>
+      </div>
+      <div class="card-note">💳 Sur présentation de la carte COS</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🏋</span><span class="card-badge">Brest (3 sites)</span></div><div class="card-body">
+      <div class="card-nom">Physic Form</div>
+      <div class="card-adr">13 r Duquesne / 14 r de la Villeneuve / 114 bd de Plymouth, 29200 Brest</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.7">
+          Abo annuel comptant : <strong>299 € + 1 mois offert</strong><br>
+          6 mois : <strong>199 € + 1 mois offert</strong><br>
+          10 séances + 3 offertes : <strong>79 €</strong><br>
+          20 séances + 5 offertes : <strong>139 €</strong><br>
+          Frais de dossier &amp; carte magnétique offerts · Séance découverte offerte
+        </div>
+      </div>
+      <div class="card-note">📄 Sur justificatif (bulletin salaire ou contrat travail) + livret de famille pour les ayants droits</div>
+    </div></div>
+        <div class="card"><div class="card-head"><span class="emoji">🥋</span><span class="card-badge">Le Relecq-Kerhuon</span></div><div class="card-body">
+      <div class="card-nom">West Coast Académie</div>
+      <div class="card-adr">12 rue Robert Schuman, 29480 Le Relecq-Kerhuon</div>
+      <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+        <div style="font-size:18px;font-weight:700;color:#0d2340;font-family:Georgia,serif">10 € au lieu de 12 €</div>
+        <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Session libre — adhérent et ayants droits<br>De 8 à 12 ans : surveillance d'un adulte obligatoire</div>
+      </div>
+      <div class="card-note">💳 Carte COS + carte d'identité de l'adhérent</div>
+    </div></div>
+      </div>
+    </div>
+
+      <div class="group-title"><span class="gi">🛍</span><span>Commerces</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">🐾</span><span class="card-badge">Brest — Animalerie</span></div><div class="card-body">
+          <div class="card-nom">Point Dog</div>
+          <div class="card-adr">7 r Victor Balanant, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-20%</strong> alimentation chien et chat</div>
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:3px"><strong>-10%</strong> reste du magasin (hors promotion et prix net)</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🐾</span><span class="card-badge">Brest — Animalerie</span></div><div class="card-body">
+          <div class="card-nom">JMT — Le Royaume des Animaux</div>
+          <div class="card-adr">233 r Gouesnou, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif"><strong>Offre découverte :</strong> -15% lors de la création d'un compte client en magasin</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px"><strong>Offre régulière :</strong> -7% sur tous achats en magasin</div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif;margin-top:4px">⚠️ Hors promotion, déstockage et produits remisés en fond rouge</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">👠</span><span class="card-badge">Brest — Maroquinerie</span></div><div class="card-body">
+          <div class="card-nom">Anne Chausseur</div>
+          <div class="card-adr">66 Rue Jean Jaurès, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif">Hors Méphisto, soldes et promotions</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">👗</span><span class="card-badge">Brest — Habillement</span></div><div class="card-body">
+          <div class="card-nom">Patinette</div>
+          <div class="card-adr">103 Rue Jean Jaurès, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif">Hors soldes et promotions</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">👗</span><span class="card-badge">Brest — Habillement</span></div><div class="card-body">
+          <div class="card-nom">Bysance</div>
+          <div class="card-adr">51 Rue Louis Pasteur, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif">Hors promotion</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">👗</span><span class="card-badge">Brest — Location robe</span></div><div class="card-body">
+          <div class="card-nom">Prête Moi Une Robe</div>
+          <div class="card-adr">3 Rue Saint-Exupéry, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur montant total de la location · Non cumulable</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:3px">📞 07 87 75 39 06</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔋</span><span class="card-badge">Brest — Cigarettes électroniques</span></div><div class="card-body">
+          <div class="card-nom">Quai des Brumes</div>
+          <div class="card-adr">31 Rue de la 2ème Db, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-10%</strong> matériel cigarette électronique et spiritueux</div>
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:3px"><strong>-20%</strong> e-liquides et résistances</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🔋</span><span class="card-badge">Brest — Piles</span></div><div class="card-body">
+          <div class="card-nom">Pil'Vite</div>
+          <div class="card-adr">Le Phare De L'Europe, 29 Rue de Gouesnou, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur toutes les piles à batterie</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🚴</span><span class="card-badge">Gouesnou — Cycles</span></div><div class="card-body">
+          <div class="card-nom">CycXperts</div>
+          <div class="card-adr">5 Rue Rosemonde Gérard, 29850 Gouesnou</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Jusqu'à <strong>-10%</strong> vélos, VTT, VAE et équipements</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🚴</span><span class="card-badge">Guipavas — Cycles</span></div><div class="card-body">
+          <div class="card-nom">Giant</div>
+          <div class="card-adr">35 Rue de Tourbian, 29490 Guipavas</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-10%</strong> accessoires hors électronique · <strong>-5%</strong> vélos</div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif;margin-top:3px">⚠️ Non cumulable avec les promotions en cours</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🌸</span><span class="card-badge">Le Relecq-Kerhuon — Fleuriste</span></div><div class="card-body">
+          <div class="card-nom">La Ronde des Fleurs</div>
+          <div class="card-adr">41 Bd Gambetta, 29480 Le Relecq-Kerhuon</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Jusqu'à <strong>-10%</strong></div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif;margin-top:3px">⚠️ Hors transmission florale</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🌸</span><span class="card-badge">Le Relecq-Kerhuon — Fleuriste</span></div><div class="card-body">
+          <div class="card-nom">Le Quai aux Fleurs</div>
+          <div class="card-adr">25 Bd Gambetta, 29480 Le Relecq-Kerhuon</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Jusqu'à <strong>-10%</strong></div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif;margin-top:3px">⚠️ Hors transmissions florale, mariages et deuils</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🌸</span><span class="card-badge">Guipavas — Fleuriste</span></div><div class="card-body">
+          <div class="card-nom">Maryflor</div>
+          <div class="card-adr">6 Rue de Brest, 29490 Guipavas</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Jusqu'à <strong>-10%</strong></div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif;margin-top:3px">⚠️ Hors mariages, deuils et livraisons</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🎲</span><span class="card-badge">Brest — Jeux</span></div><div class="card-body">
+          <div class="card-nom">Le Temple du Jeu</div>
+          <div class="card-adr">18 rue Yves Collet, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur tous les articles neufs disponibles en boutique</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+
+      <div class="group-title"><span class="gi">🍽</span><span>Gastronomie</span></div>
+      <div class="cards-grid">
+
+        <!-- Restaurateurs / traiteurs / cours de cuisine -->
+        <div class="card"><div class="card-head"><span class="emoji">🍽</span><span class="card-badge">Guipavas — Traiteur &amp; Restaurant</span></div><div class="card-body">
+          <div class="card-nom">L'Atelier du Gourmet</div>
+          <div class="card-adr">365 Av. de Callington, 29490 Guipavas</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-10%</strong> sur le magasin (hors champagnes, fût de bière, spiritueux, bar et restaurant)</div>
+            <div style="font-size:11px;color:#2d6a4f;font-family:Arial,sans-serif;margin-top:4px">🥂 Apéritif offert au restaurant (kir ou soft)</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🍳</span><span class="card-badge">Plougonvelin — Traiteur &amp; Cours</span></div><div class="card-body">
+          <div class="card-nom">Cuisine &amp; Créations</div>
+          <div class="card-adr">5 Streat Run Bleiz, 29217 Plougonvelin — 📞 06 16 30 40 49</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-10%</strong> sur les cours de cuisine</div>
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:3px"><strong>-5%</strong> sur les prestations traiteurs</div>
+            <div style="font-size:11px;color:#2d6a4f;font-family:Arial,sans-serif;margin-top:4px">🥂 Apéritif offert au restaurant (kir ou soft)</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🥗</span><span class="card-badge">Brest — Restauration</span></div><div class="card-body">
+          <div class="card-nom">EatSalad</div>
+          <div class="card-adr">23 Rue Duquesne, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur l'addition</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <!-- Cavistes -->
+        <div class="card"><div class="card-head"><span class="emoji">🍷</span><span class="card-badge">Gouesnou — Caviste</span></div><div class="card-body">
+          <div class="card-nom">Caves de Mon Père</div>
+          <div class="card-adr">8 Av. Baron Lacrosse, 29850 Gouesnou</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif">📞 Mr PONT Gabriel — 06 25 48 64 12 — <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1e79306e71706a5e7d7f687b6d7a7b7371706e7b6c7b307d7173">[email&#160;protected]</a></div>
+            <div style="font-size:11px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;margin-top:6px">☕ Commande cafés &amp; thés (livraison)</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Prix réservés CE · min. 50€ TTC · un paiement global</div>
+            <div style="font-size:11px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;margin-top:5px">🍷 Commande vins (livraison)</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Prix réservés CE · min. 50€ TTC · par carton entier (pas de panachage)</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🍷</span><span class="card-badge">Brest &amp; Saint-Renan — Caviste</span></div><div class="card-body">
+          <div class="card-nom">Ty Ar Gwin — La Maison du Vin</div>
+          <div class="card-adr">51 Rue du Château, 29200 Brest<br>9 Pl. Saint-Antoine, 29290 Saint-Renan</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Toute l'année dans les 2 magasins</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🍷</span><span class="card-badge">Brest — Caviste</span></div><div class="card-body">
+          <div class="card-nom">Les Chairs d'Iroise</div>
+          <div class="card-adr">13 Rue de la Villeneuve, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur tout le magasin</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🍷</span><span class="card-badge">Le Relecq-Kerhuon — Caviste</span></div><div class="card-body">
+          <div class="card-nom">Cave &amp; Bières — Le Relecq-Kerhuon</div>
+          <div class="card-adr">13 Bd Charles de Gaulle, 29480 Le Relecq-Kerhuon</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif">Hors fromagerie et fût de bière</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <!-- Confiseurs -->
+        <div class="card"><div class="card-head"><span class="emoji">🍫</span><span class="card-badge">Brest — Confiseur</span></div><div class="card-body">
+          <div class="card-nom">Le Pompon</div>
+          <div class="card-adr">93 Rue de Siam, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur tout le magasin</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🍬</span><span class="card-badge">Le Relecq-Kerhuon — Confiseur</span></div><div class="card-body">
+          <div class="card-nom">Les Douceries d'Aurélie</div>
+          <div class="card-adr">9 Rue Brizeux, 29480 Le Relecq-Kerhuon</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif">Hors commande</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <!-- Épiceries fines -->
+        <div class="card"><div class="card-head"><span class="emoji">🫙</span><span class="card-badge">Brest — Épicerie fine</span></div><div class="card-body">
+          <div class="card-nom">Les Bocaux d'Ana</div>
+          <div class="card-adr">13 Rue Louis Pasteur, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-5%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur tout achat en boutique</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🛒</span><span class="card-badge">Brest — Épicerie fine</span></div><div class="card-body">
+          <div class="card-nom">Roi Bretagne</div>
+          <div class="card-adr">12 Quai de la Douane, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-5%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur tout achat en boutique</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+
+      <div class="group-title"><span class="gi">💆</span><span>Spa, Bien-être &amp; Parfumerie</span></div>
+      <div class="cards-grid">
+
+        <!-- Bien-être -->
+        <div class="card"><div class="card-head"><span class="emoji">💅</span><span class="card-badge">Brest — Prothésiste ongulaire</span></div><div class="card-body">
+          <div class="card-nom">Salon Beleza</div>
+          <div class="card-adr">8 rue Avel Sterenn, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur la prestation · Réservation sur planity.com<br>📞 06 22 98 42 85 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a7d4c6cbc8c9c5c2cbc2ddc689c5d5c2d4d3e7c0cac6cecb89c4c8ca">[email&#160;protected]</a></div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">💅</span><span class="card-badge">Le Relecq-Kerhuon — Nail Art</span></div><div class="card-body">
+          <div class="card-nom">Ki Nails</div>
+          <div class="card-adr">1 rue Jean Monnet, 29480 Le Relecq-Kerhuon</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">🎁 <strong>Nailart d'une valeur de 5€ offert</strong> pour toute prestation</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Réservation sur Planity : réserver la prestation Nailart, régler uniquement l'acompte en ligne</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🌿</span><span class="card-badge">Brest — Réflexologie &amp; Soins</span></div><div class="card-body">
+          <div class="card-nom">Réflexologie Plantaire &amp; Soins Énergétiques</div>
+          <div class="card-adr">237 rue Eugène Berest, 29200 Brest — 📞 06 45 41 88 33</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif">Sur massages et réflexologie plantaire, hors forfaits</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🌿</span><span class="card-badge">Milizac — Réflexologie &amp; MTC</span></div><div class="card-body">
+          <div class="card-nom">Cabinet de Réflexologie — Adeline Goudy</div>
+          <div class="card-adr">2 rue du Verger, 29290 Milizac — 📞 06 95 36 71 29</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur toutes les prestations · Réflexologie &amp; Médecine Traditionnelle Chinoise<br>Réservation par téléphone</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">✂️</span><span class="card-badge">Brest (4 salons) — Coiffure</span></div><div class="card-body">
+          <div class="card-nom">100% Coiffure</div>
+          <div class="card-adr">6 rue Glasgow · 15 bis rue de Siam · CC Phare de l'Europe · 28 rue de Tarente — 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur toutes les prestations</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">✂️</span><span class="card-badge">Plougastel-Daoulas — Coiffure</span></div><div class="card-body">
+          <div class="card-nom">Atelier du Cheveu</div>
+          <div class="card-adr">6 place Jean Fournier, 29470 Plougastel-Daoulas</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Shampooing, coupe, brushing · Coupe homme</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">⚡</span><span class="card-badge">Brest — Épilation définitive</span></div><div class="card-body">
+          <div class="card-nom">Dépil Tech</div>
+          <div class="card-adr">35 rue Emile Zola, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-20%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur toutes les prestations</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">👓</span><span class="card-badge">Le Relecq-Kerhuon — Optique</span></div><div class="card-body">
+          <div class="card-nom">GrandOptical</div>
+          <div class="card-adr">15 bd Charles de Gaulle, 29480 Le Relecq-Kerhuon</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif"><strong>50 €</strong> sur un équipement unifocale</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:3px"><strong>100 €</strong> sur un équipement progressif (hors partenariat mutuelle)</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:3px"><strong>-50%</strong> sur une monture de marque en seconde paire</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <!-- SPA et Thalasso -->
+        <div class="card"><div class="card-head"><span class="emoji">🌊</span><span class="card-badge">Concarneau — Thalasso</span></div><div class="card-body">
+          <div class="card-nom">Thalasso Concarneau</div>
+          <div class="card-adr">36 r Sables Blancs, 29900 Concarneau<br>📞 02 98 75 05 40 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fc9f9392889d9f88bc9f93929f9d8e92999d89d188949d909d8f8f93d29f9391">[email&#160;protected]</a></div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.7">
+              <strong>-15%</strong> sur les cures (4 à 6 jours)<br>
+              <strong>-10%</strong> courts séjours (2 à 3 jours)<br>
+              <strong>-10%</strong> soins à la carte et entrées SPA<br>
+              <strong>-5%</strong> bulles de soins, cartes 10 entrées, abonnements
+            </div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">💆</span><span class="card-badge">Guipavas — Spa &amp; Beauté</span></div><div class="card-body">
+          <div class="card-nom">Ma Pos'Plaisir</div>
+          <div class="card-adr">365 av de Callington, 29490 Guipavas</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les prestations et produits</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">💆</span><span class="card-badge">Brest — Spa &amp; Beauté</span></div><div class="card-body">
+          <div class="card-nom">Nomade Spa &amp; Beauté</div>
+          <div class="card-adr">28 Rue Traverse, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les prestations (soin, épilation, massage) et sur la boutique</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">💆</span><span class="card-badge">Le Relecq-Kerhuon — Institut</span></div><div class="card-body">
+          <div class="card-nom">Zenano</div>
+          <div class="card-adr">34 BD Léopold Maissin, 29480 Le Relecq-Kerhuon</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.7">
+              Gommage corps 30 min : <strong>36 €</strong><br>
+              Soin signature visage Arc-en-ciel 1h : <strong>66 €</strong><br>
+              Massage corps Arc-en-ciel 1h : <strong>62 €</strong><br>
+              Cure amincissante/relaxante 6 soins : <strong>300 €</strong><br>
+              Cure GMP 10 séances : <strong>350 €</strong><br>
+              <span style="color:#2d6a4f">+ -10% sur les épilations · -10% sur les produits</span>
+            </div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">💆</span><span class="card-badge">Lanrivoaré — Institut</span></div><div class="card-body">
+          <div class="card-nom">M — Institut</div>
+          <div class="card-adr">1 Rue de Bellevue, 29290 Lanrivoaré</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-5%</strong> sur les prestations (hors cure)</div>
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:3px"><strong>-10%</strong> sur les produits</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <!-- Parfumerie -->
+        <div class="card"><div class="card-head"><span class="emoji">🌸</span><span class="card-badge">En ligne — Parfumerie</span></div><div class="card-body">
+          <div class="card-nom">La Grande Parfumerie</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">+8000 articles · Remises jusqu'à <strong>-70%</strong> · Livraison rapide, échantillons, cadeaux</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:5px">1ère connexion : indiquer son mail, choisir un MDP, entrer l'identifiant · Connexions suivantes : rubrique « Déjà client »</div>
+          </div>
+          <div class="card-note">🏷 Identifiant : <strong>0005345</strong></div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🌸</span><span class="card-badge">Brest — Parfumerie</span></div><div class="card-body">
+          <div class="card-nom">Marionnaud</div>
+          <div class="card-adr">CC Espace Jaurès, 65 rue Jean Jaurès, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.7">
+              <strong>-25%</strong> sur votre produit préféré (à chaque passage)<br>
+              <strong>-20%</strong> sur le reste du panier<br>
+              🎁 1 diagnostic de peau offert le mois de votre anniversaire
+            </div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🌸</span><span class="card-badge">Brest — Parfumerie &amp; Institut</span></div><div class="card-body">
+          <div class="card-nom">Beauty Success</div>
+          <div class="card-adr">CC Phare de l'Europe, Route de Gouesnou, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-15%</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur le magasin (hors carte et chèque cadeau)<br>Sur l'instit hors épilation et Cellumb, UV</div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+
+      <div class="group-title"><span class="gi">📰</span><span>Abonnements Magazines</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">📰</span><span class="card-badge">En ligne</span></div><div class="card-body">
+          <div class="card-nom">Easialy</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Réductions sur les abonnements magazines en ligne</div>
+          </div>
+          <div class="card-note">🏷 Code : <strong>30111257320</strong></div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">📚</span><span class="card-badge">En ligne — Jeunesse</span></div><div class="card-body">
+          <div class="card-nom">Bayard Jeunesse &amp; Milan</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Réductions sur les abonnements magazines en ligne<br>(Astrapi, Pomme d'Api, Popi, Phosphore, J'aime Lire…)</div>
+          </div>
+          <div class="card-note">🏷 Code CSE : <strong>102109000</strong> · Code Partenaire : <strong>CE7</strong></div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">📰</span><span class="card-badge">En ligne</span></div><div class="card-body">
+          <div class="card-nom">ViaPresse Privilèges CSE</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">🎁 <strong>20€ offerts</strong> à chaque commande (renouvelable, cagnotte rechargée sous 24h dès épuisement)</div>
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Tous les magazines du site éligibles · Aucun code à saisir, tout est automatique</div>
+            <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif;margin-top:4px">⚠️ S'identifier via le lien COS <strong>avant</strong> de choisir son magazine pour activer la cagnotte</div>
+          </div>
+          <div class="card-note">🔗 privilegescse.com/customer/account/create/?via_customer_rewards=COS_Brest</div>
+        </div></div>
+
+      </div>
+
+      <div class="group-title"><span class="gi">🏦</span><span>Banques &amp; Assurances</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">🏦</span><span class="card-badge">Brest — Crédit Social des Fonctionnaires</span></div><div class="card-body">
+          <div class="card-nom">CSF — Crédit Social des Fonctionnaires</div>
+          <div class="card-adr">3 Rue de la 2ème Db, 29200 Brest — 📞 02 99 30 71 82</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.8">
+              🏠 <strong>Projet immobilier :</strong> estimation capacité d'emprunt, recherche de logement, montage dossier financement (partenaires bancaires)<br>
+              🛡 <strong>Assurance des emprunteurs :</strong> étude et renégociation possible si vous êtes déjà propriétaire<br>
+              💰 <strong>Prêt personnel :</strong> tous types de projets (travaux, auto, déménagement…)<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;→ « Prêt Avantage Partenariat » : <strong>2000€ à 1%</strong> sur 24 mois<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;→ « Rénovation Énergétique » : <strong>8000 à 12000€</strong> sur 72 à 96 mois à 3,99%<br>
+              🔄 <strong>Regroupement de crédits :</strong> alléger les mensualités, financer un nouveau projet<br>
+              📈 <strong>CSF Patrimoine :</strong> conseil en gestion d'épargne, préparation à la retraite, investissement
+            </div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+
+      <div class="group-title"><span class="gi">👶</span><span>Enfance — Garde d'enfants</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">👶</span><span class="card-badge">Brest — Garde d'enfants</span></div><div class="card-body">
+          <div class="card-nom">Kinougarde</div>
+          <div class="card-adr">📞 02 98 47 80 96 · www.kinougarde.com/cosbrest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.7">
+              Garde à la carte : sortie d'école, crèche, mercredi, samedi, vacances<br>
+              🎁 <strong>Cotisation OFFERTE</strong> (au lieu de 96€)<br>
+              Nounou recrutée &amp; suivie par des pros · Rencontrez-la avant de dire oui<br>
+              Kinougarde est l'employeur qui s'occupe de tout<br>
+              <span style="color:#5a6a7e">CESU préfinancé accepté · Aides CAF/MSA · <strong>50% de crédit d'impôt</strong> déduit en temps réel</span>
+            </div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">👶</span><span class="card-badge">Brest — Garde d'enfants</span></div><div class="card-body">
+          <div class="card-nom">Babychou Services</div>
+          <div class="card-adr">📞 02 90 91 18 79 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="096a66677d686a7d7a3b306b7b6c7a7d496b686b706a61667c276a6664">[email&#160;protected]</a></div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.7">
+              🎁 <strong>Frais d'adhésion offerts</strong> pour un contrat Service Relais Parents (valeur 105€)<br>
+              + <strong>2 heures de garde offertes</strong> pour le 1er retour d'école<br>
+              <span style="color:#5a6a7e">Pour les gardes ponctuelles : frais d'intervention 15€ offerts + 1h de garde offerte sur la 1ère intervention (garde min. 3h)</span><br>
+              <span style="color:#c0392b;font-size:11px">⚠️ Ces offres sont valables une seule fois par famille</span>
+            </div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+
+      </div>
+
+      <div class="group-title"><span class="gi">📖</span><span>Enfance — Soutien scolaire</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">📖</span><span class="card-badge">Brest — Soutien scolaire</span></div><div class="card-body">
+          <div class="card-nom">Complétude</div>
+          <div class="card-adr">📞 02 98 41 25 54 · www.completude.com/cosbrest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.7">
+              📚 <strong>Cours particuliers</strong> du primaire au supérieur<br>
+              🎁 <strong>Frais d'inscription offerts</strong> (au lieu de 80€)<br>
+              1er cours « Satisfait ou Remboursé » · CESU préfinancé accepté<br>
+              💰 <strong>Crédit d'impôt immédiat de 50%</strong><br>
+              🖥 <strong>Stages en petits groupes</strong> (en visio, vacances scolaires) :<br>
+              <span style="color:#5a6a7e">Intensifs · Anglais oral · Prépa-examens · Méthodologie<br>
+              <strong>-10% à -20%</strong> sur les tarifs — Code : <strong>ONLCE10070</strong></span>
+            </div>
+          </div>
+          <div class="card-note">💳 Sur présentation de la carte COS</div>
+        </div></div>
+      </div>
+
+      <div class="group">
+      <div class="group-title"><span class="gi">🤲</span><span>Service à la Personne</span></div>
+      <div class="cards-grid">
+
+        <div class="card"><div class="card-head"><span class="emoji">🕊</span><span class="card-badge">Brest — Pompes funèbres</span></div><div class="card-body">
+          <div class="card-nom">PFCA — Pompes Funèbres</div>
+          <div class="card-adr">345 Le Vern, 29200 Brest</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-bottom:6px"><strong>Garantie Obsèques HENNER — Tiers payant</strong></div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.7">
+              👤 <strong>Actifs :</strong> Tiers payant avec la garantie Obsèques souscrite auprès du COS (HENNER) pour l'adhérent(e), son conjoint(e) et ses enfants en cas de décès.<br>
+              🧓 <strong>Retraités :</strong> Tiers payant avec la garantie Obsèques souscrite auprès du COS (HENNER) pour l'adhérent(e) et son conjoint(e) si compris dans le contrat HENNER.
+            </div>
+          </div>
+          <div class="card-note">📋 Voir conditions contrat Garantie Obsèques HENNER</div>
+        </div></div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════ VACANCES ═══════════════════ -->
+<div class="page" id="p6">
+<div class="sect-bg">
+  <div class="sect-header">
+    <div class="sect-label">🏖 Section 6 / 6</div>
+    <div class="sect-title">Vacances, ANCV &amp; Partenaires</div>
+    <div class="sect-bar"></div>
+  </div>
+  <div class="sect-body">
+    <!-- ANCV BLOC ACTIFS -->
+    <div class="ancv-block">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+        <div style="background:#fff;border-radius:8px;padding:6px 12px;display:inline-flex;align-items:center;gap:8px">
+          <span style="font-size:11px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;letter-spacing:.06em">ACTIFS</span>
+        </div>
+        <h3 style="margin:0;font-size:17px">🎫 Épargne Chèques-Vacances ANCV 2026</h3>
+      </div>
+      <p style="font-size:12px;color:rgba(255,255,255,.65);margin-bottom:14px">Acceptés dans plus de <strong style="color:#e8c97a">230 000 prestataires</strong> touristiques en France.</p>
+
+      <!-- Bouton modal -->
+      <button onclick="document.getElementById('ancv-modal').style.display='flex'" style="background:#c8a84b;color:#fff;border:none;border-radius:8px;padding:9px 20px;font-weight:700;font-size:12px;font-family:Arial,sans-serif;cursor:pointer;letter-spacing:.04em">
+        📋 Informations Épargne Chèques-vacances 2026
+      </button>
+
+      <!-- Échange anciens chèques -->
+      <div style="margin-top:14px;background:rgba(255,255,255,.08);border-radius:8px;padding:10px 14px;font-size:11px;color:rgba(255,255,255,.7);font-family:Arial,sans-serif;line-height:1.7">
+        🔄 <strong style="color:#e8c97a">Échange chèques vacances 2023</strong> (valables jusqu'au 31 déc. 2025)<br>
+        Échanges possibles du 5 janvier au 31 mars 2026 sur <a href="https://leguide.ancv.com" target="_blank" style="color:#e8c97a">leguide.ancv.com</a>
+      </div>
+    </div>
+
+    <!-- MODAL ANCV -->
+    <div id="ancv-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:20px" onclick="if(event.target===this)this.style.display='none'">
+      <div style="background:#fff;border-radius:16px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;padding:28px 26px;position:relative;font-family:Arial,sans-serif">
+        <button onclick="document.getElementById('ancv-modal').style.display='none'" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:#666">✕</button>
+
+        <!-- Header logos -->
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px">
+          <div style="background:#eef2f7;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;color:#0d2340;letter-spacing:.06em">ACTIFS</div>
+          <div style="font-size:13px;font-weight:700;color:#0d2340">🐦 ANCV CHÈQUE-VACANCES</div>
+        </div>
+
+        <h2 style="font-size:16px;font-weight:700;color:#0d2340;text-align:center;margin-bottom:4px">ÉCHANGE CHÈQUES VACANCES 2023</h2>
+        <p style="font-size:11px;color:#666;text-align:center;margin-bottom:4px">(valable jusqu'au 31 décembre 2025)</p>
+        <p style="font-size:11px;color:#555;text-align:center;margin-bottom:20px">Les échanges sont possibles dès le 5 janvier et jusqu'au 31 mars 2026 depuis <a href="https://leguide.ancv.com" target="_blank" style="color:#0d2340">leguide.ancv.com</a></p>
+
+        <hr style="border:none;border-top:2px solid #e8c97a;margin-bottom:20px">
+
+        <h2 style="font-size:15px;font-weight:700;color:#0d2340;text-align:center;margin-bottom:18px">⭐ EXPÉRIMENTATION 2026</h2>
+
+        <!-- Date dépôt -->
+        <div style="background:#fff8e8;border-radius:10px;padding:12px 16px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:#0d2340;margin-bottom:6px">📅 Date limite de dépôt</div>
+          <ul style="margin:0;padding-left:18px;font-size:12px;color:#333;line-height:1.8">
+            <li>30 septembre 2025</li>
+            <li>Dépôt :
+              <ul style="padding-left:16px">
+                <li>En <strong>ligne</strong></li>
+                <li>En version <strong>papier</strong> (à déposer directement au COS)</li>
+                <li>❌ Pas d'envoi par email</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Conditions -->
+        <div style="background:#f0fff4;border-radius:10px;padding:12px 16px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:#0d2340;margin-bottom:6px">✅ Conditions pour participer</div>
+          <ul style="margin:0;padding-left:18px;font-size:12px;color:#333;line-height:1.8">
+            <li>Être <strong>adhérent actif</strong> au moment de la demande</li>
+            <li>Être présent dans la collectivité <strong>pendant toute la durée de l'épargne</strong></li>
+          </ul>
+        </div>
+
+        <!-- Montant -->
+        <div style="background:#eef2f7;border-radius:10px;padding:12px 16px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:#0d2340;margin-bottom:6px">💰 Montant au choix de l'épargne</div>
+          <p style="font-size:12px;color:#333;margin:0">• 350 € à 450 €</p>
+        </div>
+
+        <!-- Durée -->
+        <div style="background:#eef2f7;border-radius:10px;padding:12px 16px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:#0d2340;margin-bottom:6px">⏱ Durée au choix de l'épargne</div>
+          <ul style="margin:0;padding-left:18px;font-size:12px;color:#333;line-height:1.8">
+            <li>6 mois : Nov 2025 – Avril 2026</li>
+            <li>8 mois : Nov 2025 – Juin 2026</li>
+            <li>10 mois : Nov 2025 – Août 2026</li>
+          </ul>
+          <p style="font-size:11px;color:#888;margin:6px 0 0">Les prélèvements se font <strong>sur votre salaire</strong></p>
+        </div>
+
+        <!-- Interruption -->
+        <div style="background:#fff3cd;border-radius:10px;padding:12px 16px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:#0d2340;margin-bottom:6px">⏹ Interruption du plan</div>
+          <ul style="margin:0;padding-left:18px;font-size:12px;color:#333;line-height:1.8">
+            <li>En cas de difficulté : arrêt possible + <strong>remboursement sans bonification ni intérêts</strong></li>
+            <li>En cas de départ (retraite, démission, mutation hors collectivité) : <strong>remboursement sans bonification</strong></li>
+          </ul>
+        </div>
+
+        <!-- Remise -->
+        <div style="background:#eef2f7;border-radius:10px;padding:12px 16px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:#0d2340;margin-bottom:6px">🎁 Remise des chèques vacances</div>
+          <ul style="margin:0;padding-left:18px;font-size:12px;color:#333;line-height:1.8">
+            <li>Environ <strong>1 mois</strong> après la fin du plan</li>
+            <li>Retrait au <strong>COS de Brest Métropole</strong></li>
+            <li>Forme : Chèques vacances <strong>Classic</strong> ou <strong>Connect</strong></li>
+          </ul>
+          <p style="font-size:11px;color:#0d2340;margin:6px 0 0">Plus d'infos : <a href="https://leguide.ancv.com" target="_blank" style="color:#c8a84b;font-weight:700">leguide.ancv.com</a></p>
+        </div>
+
+        <!-- QF -->
+        <div style="background:#eef2f7;border-radius:10px;padding:12px 16px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:#0d2340;margin-bottom:6px">📊 Calcul du quotient familial (QF)</div>
+          <p style="font-size:12px;color:#333;margin-bottom:4px">Formule :</p>
+          <p style="font-size:12px;font-weight:700;color:#0d2340;text-align:center;padding:6px;background:#fff;border-radius:6px;margin-bottom:6px">QF = Revenu Fiscal de Référence ÷ Nombre de parts fiscales</p>
+          <p style="font-size:11px;color:#888;margin:0">ℹ️ Infos sur la 1ère page de votre avis d'imposition N-1</p>
+        </div>
+
+        <!-- Bonification -->
+        <div style="background:#fff8e8;border-radius:10px;padding:12px 16px;margin-bottom:16px">
+          <div style="font-size:13px;font-weight:700;color:#0d2340;margin-bottom:10px">🏆 Bonification du COS</div>
+          <p style="font-size:11px;color:#555;margin-bottom:10px">Montant de l'abondement en fonction de votre tranche de QF :</p>
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:11px;font-family:Arial,sans-serif">
+              <thead>
+                <tr style="background:#0d2340;color:#fff">
+                  <th style="padding:7px 8px;text-align:left;border-radius:6px 0 0 0">Tranche QF</th>
+                  <th colspan="2" style="padding:7px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.2)">Épargne 350 €</th>
+                  <th colspan="2" style="padding:7px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.2)">Épargne 450 €</th>
+                  <th style="padding:7px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.2);border-radius:0 6px 0 0">Abond. COS</th>
+                </tr>
+                <tr style="background:#163a5f;color:#e8c97a;font-size:10px">
+                  <th style="padding:5px 8px"></th>
+                  <th style="padding:5px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.1)">Dont COS</th>
+                  <th style="padding:5px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.1)">Dont adhérent</th>
+                  <th style="padding:5px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.1)">Dont COS</th>
+                  <th style="padding:5px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.1)">Dont adhérent</th>
+                  <th style="padding:5px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.1)">%</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:#f9f9f9">
+                  <td style="padding:6px 8px;font-weight:700;color:#0d2340;font-size:10px">QF ≤ 7 524</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">113 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">237 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">144 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">306 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee;font-weight:700;color:#c8a84b">32 %</td>
+                </tr>
+                <tr>
+                  <td style="padding:6px 8px;font-weight:700;color:#0d2340;font-size:10px">7 524 à 12 525</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">105 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">245 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">130 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">320 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee;font-weight:700;color:#c8a84b">29 %</td>
+                </tr>
+                <tr style="background:#f9f9f9">
+                  <td style="padding:6px 8px;font-weight:700;color:#0d2340;font-size:10px">12 525 à 17 526</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">91 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">259 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">117 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">333 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee;font-weight:700;color:#c8a84b">26 %</td>
+                </tr>
+                <tr>
+                  <td style="padding:6px 8px;font-weight:700;color:#0d2340;font-size:10px">17 526 à 22 527</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">77 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">273 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">98 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">352 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee;font-weight:700;color:#c8a84b">22 %</td>
+                </tr>
+                <tr style="background:#f9f9f9">
+                  <td style="padding:6px 8px;font-weight:700;color:#0d2340;font-size:10px">22 527 à 27 528</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">63 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">287 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">81 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">369 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee;font-weight:700;color:#c8a84b">18 %</td>
+                </tr>
+                <tr>
+                  <td style="padding:6px 8px;font-weight:700;color:#0d2340;font-size:10px">27 528 à 32 529</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">49 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">301 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">63 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">387 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee;font-weight:700;color:#c8a84b">14 %</td>
+                </tr>
+                <tr style="background:#f9f9f9">
+                  <td style="padding:6px 8px;font-weight:700;color:#0d2340;font-size:10px">&gt; 32 529</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">35 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">315 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">45 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee">405 €</td>
+                  <td style="padding:6px 8px;text-align:center;border-left:1px solid #eee;font-weight:700;color:#c8a84b">10 %</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:10px;color:#888;margin-top:8px;font-style:italic">La dernière mensualité sera ajustée si besoin.</p>
+        </div>
+
+        <div style="text-align:center">
+          <a href="https://www.cos-brest.fr" target="_blank" style="display:inline-block;background:#c8a84b;color:#fff;font-weight:700;font-size:12px;padding:10px 24px;border-radius:8px;text-decoration:none;letter-spacing:.04em">📄 FORMULAIRE À IMPRIMER</a>
+        </div>
+      </div>
+    </div>
+    <!-- COLONIES / SÉJOURS JEUNES -->
+    <div style="background:#fff;border-radius:16px;padding:22px 26px;margin-bottom:28px;border:1px solid rgba(13,35,64,.1)">
+      <h2 style="font-size:22px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.05em;margin-bottom:18px">🏕 Colonies &amp; Séjours Jeunes</h2>
+
+      <div style="background:#f4f0e8;border-radius:10px;padding:16px 20px;margin-bottom:16px;font-family:Arial,sans-serif">
+        <p style="font-size:13px;color:#0d2340;text-align:center;font-weight:700;margin-bottom:12px">Le COS vous propose des séjours jeunes en partenariat avec les prestataires ci-dessous :</p>
+        <p style="font-size:12px;color:#3a3a3a;line-height:1.7;margin-bottom:10px">⇒ Une participation pour les seuls prestataires ci-dessous et <strong>dans la limite de 30 places disponibles</strong> (priorité aux enfants n'ayant pas encore reçu cette aide) sera octroyée à l'adhérent actif une fois par an et par enfant. <strong>Pour un séjour d'une semaine avec hébergement.</strong></p>
+
+        <p style="font-size:12px;color:#0d2340;font-weight:700;text-decoration:underline;margin-bottom:8px">Conditions aide 200€ :</p>
+        <ul style="font-size:12px;color:#3a3a3a;line-height:1.9;margin-left:16px;list-style:none;padding:0">
+          <li>✅ Formulaire de demande d'attribution à valider par le COS</li>
+          <li>✅ Joindre obligatoirement l'attestation d'inscription du prestataire au formulaire de la demande d'attribution de l'aide</li>
+          <li>✅ Facture acquittée à retourner au COS après le séjour + RIB</li>
+        </ul>
+
+        <p style="font-size:12px;color:#3a3a3a;line-height:1.7;margin-top:10px">⇒ Les réservations et le paiement (possibilité de payer en chèques vacances) sont à effectuer directement auprès des prestataires.</p>
+        <p style="font-size:12px;color:#3a3a3a;line-height:1.7;margin-top:6px">⇒ La participation de 200€ (pour Foot Breizh, UCPA, EPAL, Branféré et Croq Vacances) vous sera remboursée une fois le séjour effectué sur présentation de la facture acquittée au COS et dans les 3 mois du fait générateur.</p>
+        <p style="font-size:12px;color:#c0392b;line-height:1.7;margin-top:6px">⇒ <strong><u>NOUVEAU</u></strong> : Kultur'anim déduira directement la participation du COS de votre facture.</p>
+        <p style="font-size:12px;color:#3a3a3a;line-height:1.7;margin-top:6px">Une remise de 5% à 10% selon nos partenaires sera déduite de votre facture (voir procédure ci-dessous).</p>
+      </div>
+
+      <div style="text-align:center;margin-bottom:20px">
+        <a href="https://www.cos-brest.fr" target="_blank" style="display:inline-block;background:#c8a84b;color:#fff;font-weight:700;font-size:12px;padding:9px 22px;border-radius:8px;font-family:Arial,sans-serif;text-decoration:none;letter-spacing:.04em">📋 FORMULAIRE D'INSCRIPTION SÉJOURS JEUNES</a>
+      </div>
+
+      <div class="cards-grid wide">
+
+        <div class="card"><div class="card-head"><span class="emoji">🌲</span><span class="card-badge">Séjours jeunes</span></div><div class="card-body">
+          <div class="card-nom">EPAL Association</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:13px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;margin-bottom:6px">Large choix de séjours</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.8">
+              🌐 <a href="http://www.tousencolo.fr" target="_blank" style="color:#0d2340">www.tousencolo.fr</a><br>
+              📧 Réservation uniquement par mail : <strong>resa.cvl@asso.fr</strong><br>
+              ✅ Frais d'adhésion offerts par le COS<br>
+              📄 Mail de confirmation avec le dossier d'inscription
+            </div>
+          </div>
+          <div class="card-note">📞 02 98 41 84 09</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🦒</span><span class="card-badge">Parc animalier &amp; botanique</span></div><div class="card-body">
+          <div class="card-nom">Branféré</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:13px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;margin-bottom:6px">Large choix de séjours</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.8">
+              🌐 <a href="http://www.branfere.com" target="_blank" style="color:#0d2340">www.branfere.com</a><br>
+              📄 Fiches descriptives des séjours disponibles au COS ou sur le site de Branféré
+            </div>
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif;margin-top:6px">-5%</div>
+          </div>
+          <div class="card-note">📞 02 97 42 81 51</div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🏖</span><span class="card-badge">Séjours jeunes</span></div><div class="card-body">
+          <div class="card-nom">Croq Vacances</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-bottom:6px">Procédure d'inscription</div>
+            <div style="font-size:13px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;margin-bottom:6px">Large choix de séjours</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.8">
+              🌐 <a href="http://www.croqvacances.org" target="_blank" style="color:#0d2340">www.croqvacances.org</a>
+            </div>
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif;margin-top:6px">-5%</div>
+          </div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">⚽</span><span class="card-badge">Stages foot</span></div><div class="card-body">
+          <div class="card-nom">Foot Breizh Académie</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:13px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;margin-bottom:6px">Large choix de stages</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.8">
+              🌐 <a href="http://www.footbreizhacademie.com" target="_blank" style="color:#0d2340">www.footbreizhacademie.com</a>
+            </div>
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif;margin-top:6px">-10%</div>
+          </div>
+          <div class="card-note">🏷 Code Promo : <strong>COSBREST10</strong></div>
+        </div></div>
+
+        <div class="card"><div class="card-head"><span class="emoji">🏄</span><span class="card-badge">Sport &amp; Nature</span></div><div class="card-body">
+          <div class="card-nom">UCPA</div>
+          <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+            <div style="font-size:13px;font-weight:700;color:#0d2340;font-family:Arial,sans-serif;margin-bottom:6px">Large choix de séjours</div>
+            <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.8">
+              🌐 <a href="http://www.ucpa-vacances.com" target="_blank" style="color:#0d2340">www.ucpa-vacances.com</a><br>
+              📄 Catalogue printemps 2025 Bénodet<br>
+              📄 Catalogue printemps 2025 Séné<br>
+              ✅ CODE : <strong>NS84</strong><br>
+              📞 Réservation au 3260
+            </div>
+            <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif;margin-top:6px">-5%</div>
+          </div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <div class="group-title" style="margin-bottom:14px"><span class="gi">✈️</span><span>Agences de voyages</span></div>
+    <div class="cards-grid wide" style="margin-bottom:28px">
+
+      <div class="card"><div class="card-head"><span class="emoji">✈️</span><span class="card-badge">Brest</span></div><div class="card-body">
+        <div class="card-nom">Havas Voyages Brest</div>
+        <div class="card-adr">31 rue de l'Aiguillon – 29200 Brest — 02 98 46 88 20</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">🌟 <strong>-10%</strong> sur les forfaits Voyamar et Héliades (hors taxes et promotion)</div>
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">🌍 <strong>-5%</strong> sur tous les autres fournisseurs (hors taxe et promotions)</div>
+          <div style="font-size:11px;color:#c0392b;font-family:Arial,sans-serif;margin-top:6px">⚠️ Non valable sur billetterie (air, fer, mer), Disney, club med...</div>
+        </div>
+        <div class="card-note">💳 Sur présentation de la carte COS à l'agence</div>
+      </div></div>
+
+    </div>
+
+    <div class="group-title" style="margin-bottom:14px"><span class="gi">🏕</span><span>Campings — Mobil-homes</span></div>
+    <div class="cards-grid wide" style="margin-bottom:28px">
+
+      <div class="card"><div class="card-head"><span class="emoji">🏕</span><span class="card-badge">France & Europe · 140 campings</span></div><div class="card-body">
+        <div class="card-nom">MisterCamp.com</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:6px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-10%</strong> haute saison · <strong>-20%</strong> basse saison</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Remises cumulables avec les promotions grand public · ANCV acceptés</div>
+          <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">📞 02 51 700 600 (numéro non surtaxé)</div>
+        </div>
+        <div style="background:#fff8e8;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:11px;color:#7a5a00;font-family:Arial,sans-serif">
+          🎬 <strong>Camping Paradis</strong> (Camping-paradis.com) — Code : <strong>BMOCP</strong> — 10% sur tous les séjours y compris emplacements nus
+        </div>
+        <div class="card-note">🏷 Code MisterCamp : <strong>BMO</strong> · Code Camping Paradis : <strong>BMOCP</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🌲</span><span class="card-badge">France · 49 destinations</span></div><div class="card-body">
+        <div class="card-nom">Huttopia</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Séjours en pleine nature · Campings & Villages forestiers · Hébergements en bois (chalets, cottages, roulottes, cabanes…)</div>
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:5px">🏫 <strong>Vacances scolaires + Printemps :</strong> -10% + frais de dossier offerts</div>
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">📅 <strong>Hors ces périodes :</strong> -15% + frais de dossier offerts<br>+5% pour séjour ≥4 nuits · +5% supplémentaires pour ≥7 nuits</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Min. 2 nuits hors saison · 3 nuits en été. Arrivées/départs tous les jours en été.</div>
+        </div>
+        <div class="card-note">🏷 Code : <strong>HUTA23799</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🌴</span><span class="card-badge">France & Espagne · 27 campings 4★/5★</span></div><div class="card-body">
+        <div class="card-nom">Sandaya</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-10%</strong> Haute saison · <strong>-20%</strong> Basse saison</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">🌟 Offre Long Séjour : +20% supplémentaires pour tout séjour de 7 nuits en basse saison</div>
+        </div>
+        <div class="card-note">🏷 Code : <strong>SBRE29</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🏡</span><span class="card-badge">France & Europe</span></div><div class="card-body">
+        <div class="card-nom">Homair</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Location de mobil-home en camping · Réservation min. 7 nuits</div>
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px"><strong>Jusqu'à -15%</strong> basse saison · <strong>Jusqu'à -10%</strong> haute saison</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Frais de dossier offerts · Cumulable early booking, ventes flash…</div>
+        </div>
+        <div class="card-note">🏷 Code partenaire : <strong>COSBRESTHV</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🌿</span><span class="card-badge">France · Mobil-homes</span></div><div class="card-body">
+        <div class="card-nom">TohApi</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Location mobil-home · Min. 7 nuits</div>
+          <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">
+            <strong>-15%</strong> basse saison (ouverture → 04/07 et après 29/08/2026)<br>
+            <strong>-10%</strong> du 04/07 au 11/07 et du 22/08 au 29/08/2026<br>
+            <strong>-5%</strong> du 11/07 au 22/08/2026<br>
+            Frais de réservation 25€ offerts · Cumulables avec promotions
+          </div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">✉️ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6e1c0b1d0b1c180f1a0701001d400d1d0b2e1a01060f1e0740081c">[email&#160;protected]</a></div>
+        </div>
+        <div class="card-note">🏷 Code partenaire : <strong>COSBRESTHV</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🏖</span><span class="card-badge">France · Espagne · Portugal · Italie · Croatie</span></div><div class="card-body">
+        <div class="card-nom">Campings.s (Franchisés)</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">🎯 <strong>Formule Coup par Coup :</strong> Séjour d'une semaine en mobil'home 4 à 6 pers. (bébé inclus) — remise de 7% + frais de dossier offerts</div>
+        </div>
+        <div class="card-note">🏷 Identifiant &amp; Code : <strong>COSBREST29</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🌅</span><span class="card-badge">France · 5%–20% remise</span></div><div class="card-body">
+        <div class="card-nom">Olela</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-5% à -20%</strong> selon les semaines</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Arrivée et départ tous les jours, même en juillet/août · Frais de dossier offerts · Remise cumulable</div>
+        </div>
+        <div class="card-note">🏷 Code : <strong>OLEVAC26</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🏝</span><span class="card-badge">France · Corse · Espagne</span></div><div class="card-body">
+        <div class="card-nom">APV Camping</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">2026 : Séjour d'une semaine à <strong>188 €</strong> en mobil'home 4/6 places 2 chambres (option 3 chambres : +55€/sem.)</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Tarif CE Basse Saison par téléphone auprès de Cindy<br>📞 02 51 56 18 75 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b4d7dddad0cdf4d7d5d9c4dddad399d5c4c29ad7dbd9">[email&#160;protected]</a> · ANCV acceptés</div>
+        </div>
+        <div class="card-note">🏷 Code 2026 : <strong>011/APV/BMO/29/2026</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🌊</span><span class="card-badge">Vendée · Pyrénées orientales</span></div><div class="card-body">
+        <div class="card-nom">Cybèle Vacances</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;line-height:1.7">
+            3 campings &amp; résidences · Réductions jusqu'à -30%<br>
+            Pâques : <strong>-15%</strong> 8j/7n min.<br>
+            Mai/Juin/Sep/Oct (hors WE fériés) : <strong>-30%</strong> sans nuit min.<br>
+            Juil./Août (peak) : <strong>-10%</strong> 8j/7n min.<br>
+            Août 02→30/08 : <strong>-5%</strong> 8j/7n min. · Toussaint : <strong>-15%</strong><br>
+            📞 02 49 06 10 60
+          </div>
+        </div>
+        <div class="card-note">🏷 Code : <strong>CMB26</strong></div>
+      </div></div>
+
+    </div>
+
+    <div class="group-title" style="margin-bottom:14px"><span class="gi">🏨</span><span>Résidences & Villages vacances</span></div>
+    <div class="cards-grid wide" style="margin-bottom:28px">
+
+      <div class="card"><div class="card-head"><span class="emoji">🏨</span><span class="card-badge">France &amp; International · 500 destinations</span></div><div class="card-body">
+        <div class="card-nom">Pierre &amp; Vacances</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Résidences, Villages Club, Premium &amp; Hôtels · Antilles, Espagne, Portugal, Italie, Île Maurice, La Réunion, Grèce…</div>
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">🌟 <strong>Offre été 2026 :</strong> Jusqu'à -10% + services offerts (Télévision, Wifi, Ménage fin de séjour, Linge de lit &amp; toilette, Kit d'entretien)</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Dans tous les villages Club : <strong>clubs enfants et ados gratuits</strong> · Paiement KLARNA &amp; ANCV acceptés</div>
+          <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">📞 08 91 700 220 · Réservations sur le site</div>
+        </div>
+        <div class="card-note">🏷 Identifiant : <strong>bmo29</strong> · Code : <strong>87932</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🌞</span><span class="card-badge">France &amp; International</span></div><div class="card-body">
+        <div class="card-nom">Azureva</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Clubs, Villages à Thème, Hôtels, Résidences de Vacances, Hôtels de Plein Air</div>
+          <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif;margin-top:4px">-12%</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur votre commande avec le code</div>
+        </div>
+        <div class="card-note">🏷 Code : <strong>PGD</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🏔</span><span class="card-badge">France · Montagne &amp; mer</span></div><div class="card-body">
+        <div class="card-nom">MMV (Villages Clubs)</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Remise partenaire été : <strong>-10%</strong> sur toutes les destinations, cumulable avec les promotions et bons plans (jusqu'à <strong>35% de remises cumulées</strong>)</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Réservations sur le site</div>
+        </div>
+        <div class="card-note">🏷 Code : <strong>01/07187</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🗺</span><span class="card-badge">+120 destinations</span></div><div class="card-body">
+        <div class="card-nom">ISULA</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Campings, résidences, hôtels ou villages clubs · Remises <strong>5 à 25%</strong></div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif;margin-top:4px">Meilleurs tarifs web · Frais de dossier gratuits · Paiement en plusieurs fois · Chèques vacances &amp; connect acceptés</div>
+        </div>
+        <div class="card-note">🏷 Identifiant : <strong>COSBREST</strong> · Mot de passe : <strong>Vac@nces</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🏡</span><span class="card-badge">France · Appartements basse saison</span></div><div class="card-body">
+        <div class="card-nom">Goélia</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif">Appartement 4 ou 6 personnes sur liste prédéfinie de destinations en basse saison</div>
+          <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif;margin-top:4px">-10%</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur l'ensemble des résidences · Acompte 25% à la réservation · ANCV acceptés</div>
+        </div>
+        <div class="card-note">🏷 Identifiant : <strong>COSBREST</strong> · Mot de passe : <strong>29200</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">❄️</span><span class="card-badge">France · Montagne &amp; mer</span></div><div class="card-body">
+        <div class="card-nom">ULVF</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-10% / -15%</div>
+          <div style="font-size:12px;color:#0d2340;font-family:Arial,sans-serif"><strong>-10%</strong> sur les locations · <strong>-15%</strong> sur les pensions</div>
+        </div>
+        <div class="card-note">🏷 Code : <strong>PAR118</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🌍</span><span class="card-badge">France &amp; International</span></div><div class="card-body">
+        <div class="card-nom">TUI</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-5%</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Hors taxes et assurances optionnelles · Non cumulable avec les offres en cours · Réservations sur le site</div>
+        </div>
+        <div class="card-note">🏷 Code : <strong>D01506@BST</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">🎿</span><span class="card-badge">Sport &amp; Nature</span></div><div class="card-body">
+        <div class="card-nom">UCPA</div>
+        <div style="background:#eef2f7;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:22px;font-weight:700;color:#0d2340;font-family:Georgia,serif">-5%</div>
+          <div style="font-size:11px;color:#5a6a7e;font-family:Arial,sans-serif">Sur les week-ends et séjours en France Métropolitaine (hors transport) et aux Antilles &amp; à l'étranger (transport inclus)</div>
+          <div style="font-size:11px;color:#0d2340;font-family:Arial,sans-serif;margin-top:4px">📞 0825 880 800</div>
+        </div>
+        <div class="card-note">🏷 Code partenaire : <strong>NS84</strong></div>
+      </div></div>
+
+      <div class="card"><div class="card-head"><span class="emoji">⚠️</span><span class="card-badge">En cours de renouvellement</span></div><div class="card-body">
+        <div class="card-nom">Néméa Résidences Vacances</div>
+        <div style="background:#fff8e8;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:12px;color:#7a5a00;font-family:Arial,sans-serif">
+          ⏳ Partenariat en cours de renouvellement — Se renseigner au COS
+        </div>
+        <div class="card-note">📞 02 98 33 53 90</div>
+      </div></div>
+
+    </div>
+
+    <div class="white-box">
+      <h3>📋 Accéder au catalogue complet</h3>
+      <p>Retrouvez l'intégralité des avantages et partenaires sur <strong>cos-brest.fr</strong> ou directement au bureau du COS.</p>
+      <p style="margin-top:8px">📞 <strong>02 98 33 53 90</strong> — 02 98 33 30 87</p>
+      <p style="margin-top:4px">✉️ <strong>cos@brest-metropole.fr</strong></p>
+    </div>
+
+  </div><!-- /sect-body -->
+</div><!-- /sect-bg -->
+</div><!-- /p6 -->
+
+<script>
+function show(n){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('p'+n).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(function(t,i){t.classList.toggle('active',i===n)});
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
